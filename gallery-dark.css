@@ -1,0 +1,11 @@
+/* Gallery surface only. The white images and original reader output are unchanged. */
+:root{color-scheme:dark;--paper:#171918;--ink:#f2eee5;--muted:#bdb8ab;--faint:var(--muted);--accent:#ffab90;--line:#77776d;--edge:var(--line)}
+body{background:var(--paper);color:var(--ink)}
+header{background:var(--paper);color:var(--ink)}
+.hero p,#caption,#status{color:var(--muted)}
+#caption,.kicker,.route,a:hover{color:var(--accent)}
+.skip:focus{color:var(--ink);background:var(--paper)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+button{color:var(--ink);border-color:var(--line)}
+.tools button:hover,.tools button[aria-pressed=true],button[aria-pressed=true],#live{background:var(--ink);color:var(--paper)}
+.plate-link img,.primary img,.plates img,.grid img,#canvas{background:#fff}

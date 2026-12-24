@@ -1,0 +1,16 @@
+/* Shared multilingual layer: retain the gallery shell; do not restyle the art. */
+.gallery-page .gallery-language {display:flex;align-items:center;gap:.15rem;flex:0 0 auto;margin-left:auto;min-height:44px;}
+.gallery-page .gallery-language button {font:600 .76rem/1.25 system-ui,sans-serif;color:var(--exhibit-muted,#aeb5b8);background:transparent;border:1px solid transparent;padding:.35rem .6rem;min-height:36px;cursor:pointer;border-radius:3px;}
+.gallery-page .gallery-language button[aria-pressed=true] {border-color:var(--exhibit-edge,#3b4548);color:var(--exhibit-text,#e8e9e8);background:#252b2d;}
+.gallery-page .gallery-language button:focus-visible {outline:2px solid var(--exhibit-accent,#b5e0cb);outline-offset:2px;}
+html:not([lang=en]) .gallery-english-only {display:none !important}
+html[lang=en] .gallery-english-only {display:revert;}
+.gallery-page .gallery-i18n-summary {font: .94rem/1.55 system-ui,sans-serif;color:var(--exhibit-muted,#aeb5b8);padding:.75rem 0;border-bottom:1px solid var(--exhibit-edge,#3b4548);margin:0;}
+.gallery-page .gallery-i18n-summary strong {color:var(--exhibit-text,#e8e9e8);}
+.gallery-page .gallery-i18n-summary small {display:block;margin-top:.45rem;color:var(--exhibit-muted,#aeb5b8);font-size:.78rem;}
+.gallery-page .gallery-i18n-list-summary {font:.875rem/1.5 system-ui,sans-serif;color:var(--exhibit-muted,#aeb5b8);margin:.5rem 0;}
+html[lang=en] .gallery-kicker {overflow-wrap:anywhere}
+@media(max-width:520px) {
+ .gallery-page .gallery-language {min-height:44px;margin-left:0}
+ .gallery-page .gallery-language button {min-height:44px;padding-inline:.65rem}
+}

@@ -1,0 +1,35 @@
+/* 《埋在載波下》: one image-first grid for the version histories. */
+.gallery-page .version-grid {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(300px,100%),1fr));
+  gap: 1.65rem .95rem; align-items: start; margin: .65rem 0 1.8rem;
+}
+.gallery-page .version-grid > .version-card {
+  display: block; min-width: 0; padding: 0 0 1.25rem; margin: 0;
+  border: 0; border-bottom: 1px solid var(--exhibit-edge); scroll-margin-top: .8rem;
+}
+.gallery-page .version-card:target { outline: 2px solid var(--exhibit-accent); outline-offset: 3px; }
+.gallery-page .version-card figure { margin: 0; padding: 0; min-width: 0; }
+.gallery-page .version-card .version-images {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(132px,100%),1fr)); gap: .4rem;
+}
+.gallery-page .version-card img { display: block; width: 100%; max-width: 100%; height: auto; max-height: none; object-fit: contain; }
+.gallery-page .version-card .version-title { margin: .48rem 0 0; color: var(--exhibit-text); font-size: 1rem; line-height: 1.45; }
+.gallery-page .version-status { color: var(--exhibit-accent); font-size: .81rem; font-weight: 630; }
+.gallery-page .version-card p { color: var(--exhibit-muted); margin: .33rem 0 0; font: .93rem/1.58 system-ui,sans-serif; }
+.gallery-page .version-card p b { color: var(--exhibit-text); font-weight: 630; }
+.gallery-page .version-card figcaption { padding: .28rem 0; color: var(--exhibit-muted); font-size: .78rem; line-height: 1.35; }
+.gallery-page .version-card a, .gallery-page .version-jump a { color: var(--exhibit-accent); text-underline-offset: .18em; }
+.gallery-page .version-jump { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; padding: 0; margin: 0 0 1.15rem; border: 0; }
+.gallery-page .version-jump a { box-sizing: border-box; min-width: 44px; min-height: 44px; padding: .5rem .35rem; display: inline-grid; place-items: center; }
+.gallery-page .version-jump a:hover, .gallery-page .version-jump a:focus-visible { outline: 1px solid var(--exhibit-accent); }
+.gallery-page .version-section-title { margin: 0; color: var(--exhibit-text); font: 650 1.12rem/1.35 system-ui,sans-serif; }
+.gallery-page .version-card a:focus-visible { outline: 2px solid var(--exhibit-accent); outline-offset: 2px; }
+.gallery-page .version-index .track { display: grid; grid-template-columns:minmax(0,1fr) auto; gap:.45rem 1rem; align-items:center; padding:.85rem 0; border-bottom:1px solid var(--exhibit-edge); }
+.gallery-page .version-index .track h2 { margin:0; font: 645 clamp(1.08rem,2.9vw,1.56rem)/1.25 system-ui,sans-serif; }
+.gallery-page .version-index .track p { font:.9rem/1.5 system-ui,sans-serif; margin:.28rem 0 0; color:var(--exhibit-muted); }
+.gallery-page .version-index .track span { color:var(--exhibit-accent); font-size:.8rem; }
+
+.version-file{display:block;max-width:max-content;color:inherit;padding:.65rem .8rem;border:1px solid #525850;text-decoration:underline;text-underline-offset:.2em;font-size:.95rem}.version-storage-note{color:#c4c4b5;font-size:.9rem;margin:0 0 1.2rem}
+
+.gallery-page .version-card a[data-public-preview] {box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0; padding:.35rem 0;border:0;font-size:.78rem;}
+.gallery-page .version-card .history-preview {width:100%;height:auto;max-width:100%;margin-bottom:.22rem;}

@@ -1,0 +1,3 @@
+import {A,events,generate,cpu} from './field.mjs';
+const c=document.getElementById('preview-web-persistence');
+if(c){const r=generate(events(A),600,380),out=cpu(r,1,1.63),ctx=c.getContext('2d');ctx.putImageData(new ImageData(out,600,380),0,0);ctx.fillStyle='#1e3234';ctx.textBaseline='top';ctx.font='9px monospace';ctx.fillText('BETA 1',32.5,27.5);ctx.font='52.5px Arial,sans-serif';ctx.fillText(String(r.holes).padStart(2,'0'),31,38);ctx.beginPath();ctx.strokeStyle='#1e3234';ctx.moveTo(33.5,102.5);ctx.lineTo(137.5,102.5);ctx.stroke();ctx.font='8.5px monospace';ctx.fillText('BOUNDED VOID',33.5,106);c.dataset.ready='true'}

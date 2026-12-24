@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant" class="gallery-shell">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-en="A Short Shadow Leaves White | INK / FIELD">短影留白｜墨場展廳</title>
+  <!-- Add artwork-specific CSS before the shell, scoped to .gallery-art. -->
+  <link rel="stylesheet" href="/ink-field-gallery/gallery-shell.css">
+<link rel="stylesheet" href="/ink-field-gallery/gallery-i18n.css"><script src="/ink-field-gallery/gallery-i18n.js" defer></script></head>
+<body class="gallery-page" data-gallery-shell="1">
+  <header class="gallery-chrome">
+    <a class="gallery-skip" href="#gallery-content">跳到作品</a>
+    <nav class="gallery-nav" aria-label="展廳分區" data-i18n-aria="Gallery sections">
+      <span class="gallery-mark">造物無人</span>
+      <div class="gallery-tabs">
+        <a href="/ink-field-gallery/">展廳</a>
+        <a href="/ink-field-gallery/reader/" aria-current="location">電子書版</a>
+        <a href="/ink-field-gallery/web/">網頁版</a>
+        <a href="/ink-field-gallery/studies/">版本紀錄</a>
+      </div>
+    <div id="gallery-language-switch" class="gallery-language" role="group" aria-label="Language / 語言"><button type="button" lang="zh-Hant" data-gallery-language="zh-Hant" aria-pressed="true">中文</button><button type="button" lang="en" data-gallery-language="en" aria-pressed="false" aria-label="English">EN</button></div></nav>
+    <a class="gallery-back" href="/ink-field-gallery/reader/">← 回電子書版</a>
+    <div class="gallery-heading">
+      <p class="gallery-kicker">電子書版 · 電子書融合</p>
+      <h1 data-i18n-en="A Short Shadow Leaves White">短影留白</h1>
+    </div>
+  </header>
+  <main id="gallery-content" class="gallery-main">
+    <div class="gallery-art"><img id="plate" width="1200" height="760" style="width:100%;height:auto;display:block" src="cases/base.webp" alt="灰階懸線經過佔位，三處疊影變黑"><p id="signal" aria-live="polite">18 個佔位、懸高 7。左側有銳結，中央只有細線經過。</p></div>
+    <div class="gallery-tools" aria-label="作品操作" data-i18n-aria="Artwork controls"><button data-case="base" aria-pressed="true">基準</button><button data-case="order" aria-pressed="false">只換順序</button><button data-case="job" aria-pressed="false">增加佔位</button><button data-case="day" aria-pressed="false">加高懸線</button><button data-case="phase" aria-pressed="false">換相位</button><button data-case="low" aria-pressed="false">降低懸線</button><button data-case="zero" aria-pressed="false">佔位為零</button><button data-case="missing" aria-pressed="false">未記錄</button></div>
+    <section class="gallery-notes" aria-label="作品說明" data-i18n-aria="Artwork notes">
+      <div lang="en" class="gallery-english-only gallery-i18n-summary"><strong>English summary</strong><p>A physical obstruction diverts lines, creating an overprint from two light sources.</p><small>The original Chinese notes, draft critiques and numerical labels below are preserved. Some detailed controls and live readings may remain in Chinese.</small></div><section class="gallery-note"><h2>試了什麼</h2><div class="gallery-note-body"><p>用合成時序推動佔位，讓線從兩側繞過。每根線在紙上有遠近兩道影，只有實際相遇才加重。</p></div></section>
+      <section class="gallery-note"><h2>看見什麼</h2><div class="gallery-note-body"><p>只換順序：總量不變也會改變左環；只調懸高：原線相同，右後影改變。高對比灰階，未測電子紙實機。</p></div></section>
+      <section class="gallery-note"><h2>來源與紀錄</h2><div class="gallery-note-body"><ul class="gallery-sources"><li><a href="/ink-field-gallery/studies/short-shadow/#r26">26 版與取捨</a></li><li><a href="/ink-field-gallery/reader/dark-aperture/">暗面留孔</a></li><li><a href="/ink-field-gallery/reader/type-02/">讓位的鉛字</a></li><li><a href="/ink-field-gallery/reader/hung-lines/">懸線有影</a></li><li><span class="private-archive-reference" aria-label="設計、抽樣與重建 — 完整檔案未公開 / private archive" title="完整檔案未公開 / Private archive" data-private-archive="1">設計、抽樣與重建</span></li></ul></div></section>
+    </section>
+  <p class="public-archive-note" data-i18n-en="The public edition displays exhibition works and study previews. Full-resolution originals and private research files are not included; available draft previews are linked.">公開版提供展品與研究預覽；完整原圖與私人研究不在此版；已提供可公開的歷史圖稿預覽。</p></main>
+  <footer class="gallery-foot"><span>INK / FIELD · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
+<script>const cases={"base": ["基準", "18 個佔位、懸高 7。左側有銳結，中央只有細線經過。"], "order": ["只換順序", "仍合計 32，交換第三、第四筆；左環變窄，後影推厚。"], "job": ["增加佔位", "18→31，更多線從佔位兩側繞過，紙白張開。"], "day": ["加高懸線", "7→11，佔位不變，落影從原焦面移開。"], "phase": ["換相位", "合成相位移動繞行的轉折，左側重影拉成橫鉤。"], "low": ["降低懸線", "7→1，右側第二重影明顯變薄。"], "zero": ["佔位為零", "沒有阻路的鉛格，本來分往兩側的線重新連在一起。"], "missing": ["未記錄", "缺值不設佔位；形同零，但主讀數為破折號。"]};const image=document.querySelector("#plate");for(const b of document.querySelectorAll("[data-case]")) b.addEventListener("click",()=>{image.src="cases/"+b.dataset.case+".webp";document.querySelector("#signal").textContent=cases[b.dataset.case][1];for(const c of document.querySelectorAll("[data-case]")) c.setAttribute("aria-pressed",String(c===b));});</script></body>
+</html>

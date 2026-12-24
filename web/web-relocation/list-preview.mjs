@@ -1,0 +1,3 @@
+import {A,N,SC,PAL,engine,fieldFromState,cpu} from './model.mjs';
+const c=document.getElementById('preview-web-relocation');
+if(c){const st=engine().state(A,1),r=fieldFromState(st,600,380),ctx=c.getContext('2d');ctx.putImageData(new ImageData(cpu(r,1,.23),600,380),0,0);let good=true,m=r.mat[265*600+425];for(let y=265;y<340;y++)for(let x=425;x<570;x++)if(r.mat[y*600+x]!==m)good=false;if(good){ctx.textBaseline='top';ctx.fillStyle=PAL[m].reduce((a,b)=>a+b,0)<330?'#e0d6c1':'#14272d';ctx.font='42.5px Arial,sans-serif';ctx.fillText(Math.sqrt(st.cost/(SC*N)).toFixed(3),425,265);ctx.font='10px monospace';ctx.fillText('W2 / STEP COST',426.5,311)}c.dataset.ready='true'}

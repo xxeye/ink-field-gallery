@@ -1,0 +1,31 @@
+/* Navigation and control density only; artwork CSS and geometry are untouched. */
+.archive-runs header{padding-top:1rem;padding-bottom:1rem}
+.archive-runs .hero h1{font-size:clamp(2.45rem,7vw,5.5rem);margin:clamp(1.2rem,3vw,2.5rem) 0 .42rem}
+.archive-runs .hero p{max-width:44ch}
+.archive-runs .grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(1rem,3vw,2.3rem);row-gap:1.4rem}
+.archive-runs .grid li>a:first-child{min-width:0}
+.archive-runs .trial{display:inline-flex;min-height:44px;align-items:center;font-size:.9rem;color:var(--muted)}
+.archive-runs section[id]{scroll-margin-block-start:1rem}
+.run-page .readout{display:flex;justify-content:space-between;gap:.4rem 1rem;align-items:center;margin-top:.7rem}
+.run-page #frame{min-height:2rem;grid-template-columns:minmax(5em,auto) minmax(5ch,6ch)}
+.run-page #frame-count{min-inline-size:4ch}
+.run-page #live{font:inherit;font-size:.86rem;line-height:1.1;min-height:44px;min-inline-size:8.3rem;border:0}
+.run-page #status{margin:.3rem 0;min-height:1.5em}
+.run-page #canvas{scroll-margin-top:.8rem;min-height:0}
+.run-page #canvas:empty{aspect-ratio:30/19}
+.run-page #sample-menu{border-top:1px solid var(--line);margin-top:1rem;color:var(--muted);padding-block:.15rem 1.7rem}
+.run-page #sample-menu summary{cursor:pointer;font-weight:650;padding-block:.85rem;font-size:.9rem}
+.run-page #sample-menu button{font-size:.9rem}
+.run-page #source{margin-inline:.7rem}
+@media(max-width:48rem){
+.archive-runs .grid{display:block}
+.archive-runs .grid li{border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.3rem .7rem;align-items:center;padding-block:.57rem}
+.archive-runs .grid li>a:first-child{display:grid;grid-template-columns:clamp(4.1rem,21vw,7rem) minmax(0,1fr);align-items:center;gap:.65rem;min-height:48px}
+.archive-runs .grid h3{margin:0;font-size:.91rem}
+.archive-runs .grid .trial{font-size:.82rem;padding-inline:.28rem}
+.archive-runs #more li{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:25rem){
+.run-page #live{min-inline-size:7.4rem;padding-inline:.45rem}
+.run-page #frame{grid-template-columns:4.2em minmax(4ch,5.8ch)}
+}

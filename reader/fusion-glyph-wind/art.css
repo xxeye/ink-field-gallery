@@ -1,0 +1,6 @@
+#ink-stage{width:100%;max-width:1200px;margin:auto;background:#f6f6f6;overflow:hidden;aspect-ratio:1200/760;position:relative}
+#ink-stage canvas,#ink-stage img{width:100%;height:100%;display:block;object-fit:contain;position:absolute;inset:0}
+#ink-stage [hidden]{display:none!important}
+#ink-status{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-size:.9rem;margin:.85rem 0}
+.gallery-tools select{font:inherit;max-width:100%;padding:.55rem;color:var(--text,#ecece4);background:var(--panel,#242825);border:1px solid var(--edge,#626760)}
+.gallery-tools label{display:inline-block;font-size:.85rem}

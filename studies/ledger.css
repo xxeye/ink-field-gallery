@@ -1,0 +1,22 @@
+.lab .head-ledger{padding-block:clamp(1.4rem,5vw,4rem) clamp(1.15rem,3vw,2.35rem)}
+.head-ledger h1{font:700 clamp(2.25rem,6.5vw,5.4rem)/1.12 var(--display);margin:.45rem 0 .9rem;letter-spacing:-.025em}
+.head-ledger p:not(.kicker),.track p,.old-note{max-width:38em;color:var(--muted)}
+.track-actions{display:flex;gap:1.15rem;flex-wrap:wrap;margin-top:.55rem}
+.track-actions a,.jump a{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.track-list{border-top:1px solid var(--line)}
+.track{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1.5rem;align-items:end;padding-block:.85rem 1.15rem;border-bottom:1px solid var(--line);text-decoration:none}
+.track h2{font:700 clamp(1.45rem,3vw,2.35rem)/1.2 var(--display);margin-bottom:.35rem}
+.track span{white-space:nowrap;color:var(--accent);font-size:.86rem;align-self:center}
+.jump{display:flex;flex-wrap:wrap;gap:0 .12rem;max-width:60rem;padding:.15rem 0 .5rem;margin-bottom:.2rem;border-block:1px solid var(--line);font-family:var(--mono)}
+.jump a{min-width:44px;padding-inline:.25rem}
+.study{max-width:70rem;border-bottom:1px solid var(--line);padding:1.1rem 0 2rem;scroll-margin-top:.75rem}
+.record{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1rem;margin-bottom:.65rem}
+.flag{font-size:.85rem;color:var(--muted)}.featured .flag{color:var(--accent)}
+.drafts{display:grid;gap:.6rem 1.2rem;grid-template-columns:minmax(0,1fr)}
+.drafts.dual{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}
+.drafts img{max-width:100%;width:auto;max-height:32rem;object-fit:contain}
+.drafts figcaption a{min-height:44px;display:inline-flex;align-items:center;color:var(--muted);font-size:.88rem}
+.study dl{display:grid;grid-template-columns:8em minmax(0,1fr);align-items:baseline;gap:.45rem .6rem;max-width:57rem;margin:.45rem 0 0}
+.study dt{font-weight:650}.study dd{color:var(--muted);margin:0}
+.old-note{padding-block:1.1rem}
+@media(max-width:44rem){.drafts.dual{grid-template-columns:minmax(0,1fr)}.study dl{grid-template-columns:minmax(0,1fr);gap:.2rem}.study dd{margin-bottom:.5rem}.track{gap:.65rem}}

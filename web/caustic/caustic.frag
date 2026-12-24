@@ -1,0 +1,31 @@
+precision highp float;
+varying vec2 v;
+uniform sampler2D plate,before,gates;
+uniform float tick,ease,version,shade;
+void main(){
+ vec2 uv=vec2(v.x,1.-v.y);
+ vec2 px=vec2(1./480.,1./304.);
+ vec4 q=texture2D(plate,uv),p=texture2D(before,uv);
+ vec4 f=mix(p,q,ease);
+ float a=pow(f.r,.87)*1.12,b=pow(f.g,.79)*1.20;
+ float overlap=clamp((min(a,b)-.15)*2.7,0.,1.);
+ float cut=1.-.66*overlap;
+ vec3 solid=vec3(.035,.035,.041)+(vec3(.65,.36,.23)*a+vec3(.36,.53,.66)*b)*cut;
+ vec4 plus=texture2D(plate,uv+vec2(px.x,px.y)),minus=texture2D(plate,uv-vec2(px.x,px.y));
+ float ridge=dot(plus.rg-minus.rg,vec2(.5,.8));
+ vec2 change=q.rg-p.rg;
+ float gate=clamp(max(abs(change.r),abs(change.g))*3.,0.,1.);
+ float travel=f.b;
+ float bloom=exp(-pow((travel-(.095+.68*clamp(tick,0.,1.)))*12.,2.));
+ float cold=step(change.r,change.g);
+ vec3 tint=mix(vec3(1.,.59,.29),vec3(.50,.79,1.),cold);
+ vec3 extra;
+ if(version<15.) extra=tint*gate*(.15+.1*bloom);
+ else if(version<16.) extra=tint*gate*bloom*.55;
+ else if(version<17.) extra=tint*gate*bloom*(.22+max(0.,ridge)*1.1);
+ else if(version<18.) extra=tint*gate*bloom*(.29+ridge*.5);
+ else if(version<19.) extra=tint*gate*bloom*(.19+max(0.,ridge)*1.65)-vec3(gate*max(0.,-ridge)*.31*bloom);
+ else if(version<20.) extra=tint*gate*bloom*(.12+abs(ridge)*1.45)-vec3(overlap*gate*bloom*.10);
+ else extra=tint*gate*bloom*(.12+max(0.,ridge)*1.45)*(1.-.68*overlap)-vec3(gate*max(0.,-ridge)*.29*bloom);
+ gl_FragColor=vec4(clamp(solid+extra*shade,0.,1.),1.);
+}

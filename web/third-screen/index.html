@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant" class="gallery-shell">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-en="Only the Third Layer Appears | INK / FIELD">第三層才露出｜墨場展廳</title>
+  <!-- Add artwork-specific CSS before the shell, scoped to .gallery-art. -->
+  <link rel="stylesheet" href="/ink-field-gallery/gallery-shell.css">
+<style>.screen-host{aspect-ratio:560/355;background:#e5d2b5;overflow:hidden}.screen-host canvas,.screen-host img{width:100%;height:100%;display:block}.screen-host [hidden]{display:none}[data-screen-controls] p{width:100%}</style><link rel="stylesheet" href="/ink-field-gallery/gallery-i18n.css"><script src="/ink-field-gallery/gallery-i18n.js" defer></script></head>
+<body class="gallery-page" data-gallery-shell="1">
+  <header class="gallery-chrome">
+    <a class="gallery-skip" href="#gallery-content">跳到作品</a>
+    <nav class="gallery-nav" aria-label="展廳分區" data-i18n-aria="Gallery sections">
+      <span class="gallery-mark">造物無人</span>
+      <div class="gallery-tabs">
+        <a href="/ink-field-gallery/">展廳</a>
+        <a href="/ink-field-gallery/reader/">電子書版</a>
+        <a href="/ink-field-gallery/web/" aria-current="location">網頁版</a>
+        <a href="/ink-field-gallery/studies/">版本紀錄</a>
+      </div>
+    <div id="gallery-language-switch" class="gallery-language" role="group" aria-label="Language / 語言"><button type="button" lang="zh-Hant" data-gallery-language="zh-Hant" aria-pressed="true">中文</button><button type="button" lang="en" data-gallery-language="en" aria-pressed="false" aria-label="English">EN</button></div></nav>
+    <a class="gallery-back" href="/ink-field-gallery/web/">← 回網頁版</a>
+    <div class="gallery-heading">
+      <p class="gallery-kicker">網頁版</p>
+      <h1 data-i18n-en="Only the Third Layer Appears">第三層才露出</h1>
+    </div>
+  </header>
+  <main id="gallery-content" class="gallery-main">
+    <div class="gallery-art"><div class="screen-host" data-screen-player><canvas role="img" aria-label="合成小數改變三層柵面的遮蔽" hidden></canvas><canvas data-backup width="560" height="355" role="img" aria-label="無光 Canvas 備援" hidden></canvas><img src="poster.webp" width="1120" height="710" alt="白地從前柵穿到後柵"><script type="x-shader/x-vertex" data-vs>attribute vec2 point;
+void main(){gl_Position=vec4(point,0.,1.);}
+</script><script type="x-shader/x-fragment" data-fs>precision highp float;
+uniform vec2 uSize;
+uniform float usX[8],usY[8],usD[8],usQ[8],usLive,usLight,usMode;
+float g(vec2 p,vec2 s){vec2 q=p/s;return exp(-dot(q,q));}
+float alp(float m,float w,float aa){return 1.-smoothstep(w-aa,w+aa,abs(m-.5));}
+void main(){
+ vec2 xy=vec2(gl_FragCoord.x/uSize.x*560.,(1.-gl_FragCoord.y/uSize.y)*355.);
+ float X=xy.x,Y=xy.y,dx=0.,dy=0.;
+ for(int i=0;i<8;i++){
+  float q=usQ[i],f=g(xy-vec2(usX[i],usY[i]),vec2(77.+q*3.,54.+q*3.))*step(.01,q);
+  dx+=f*(q-5.9+usD[i]*.21)*3.3;dy+=f*(q-5.9-usD[i]*.11)*1.21;
+ }
+ float xx=X-280.,yy=Y-174.,u=xx+dx-yy*.24,v=yy+dy+.37*xx;
+ float a=v+.17*u,b=u-.29*v,wave=28.*sin(b/104.)+18.*clamp(b/117.,0.,1.);
+ float pupil=min(86.+26.*clamp(b/195.,0.,1.)-abs(a-wave),114.+b*.75+dx*1.34);
+ float outer=max(min(a+45.+.19*b,287.-abs(xx)),min(-a-97.-.17*b,174.-b*.26));
+ float cut=min(outer,-pupil),d0=smoothstep(-2.,2.,cut);
+ float rearA=v-19.+8.*sin(b/83.)-.18*b-3.6*sin(b*.027)+22.+11.*sin(b/44.);
+ float rearB=-v-23.+18.*cos(b/98.)+.25*b-26.*clamp((b-10.)/80.,0.,1.);
+ rearA=min(rearA,-(v-68.-.21*b)+clamp(dx,-18.,18.)*.64);
+ rearB=min(rearB,-(b+32.)-(v*.48)+clamp(dy,-20.,20.)*1.03);
+ rearA=min(rearA,340.-X+12.*sin(Y/59.)+dx);
+ rearB=min(rearB,179.-Y+v*.32+dy*.87);
+ float d1=smoothstep(-1.,1.,rearA),d2=smoothstep(-1.,1.,rearB);
+ float pen=(u+.10*v+19.*sin(v/112.)+.31*dx)*(.80+.20/(1.+exp(-(v+37.)/44.)));
+ float p2=(.64*u-.94*v+22.*sin(b/163.))*(.83+.18/(1.+exp(-(X-193.)/71.)));
+ float p3=.92*u+.41*v-16.*cos(a/127.);
+ float aa=clamp(0.097*560./uSize.x,.035,.19);
+ float f0=alp(fract(pen/8.4),(.35+.13*clamp((a+70.)/170.,0.,1.))*.5,aa)*d0;
+ float f1=alp(fract(p2/10.2),.24,aa)*d1*(.87+.13*clamp((Y-130.)/135.,0.,1.));
+ float f2=alp(fract(p3/8.6),.18,aa)*d2*(.79+.21*clamp((X-160.)/190.,0.,1.));
+ vec3 c=vec3(229.,210.,181.);
+ c=mix(c,vec3(166.,85.,53.),f2);
+ c=mix(c,vec3(51.,81.,84.),f1);
+ c=mix(c,vec3(28.,32.,43.),f0);
+ c=mix(c,vec3(42.,39.,52.),(.14+.16*g(xy-vec2(180.,195.),vec2(139.,111.)))*d0);
+ c=mix(c,vec3(34.,44.,51.),(.26+.38*g(xy-vec2(284.,210.),vec2(181.,144.)))*d0);
+ c=mix(c,vec3(234.,221.,195.),.17*(1.-f1)*(1.-f2)*(1.-d0));
+ // Lower-contrast irradiation reaches rear threads only; no light in an empty opening or on front bars.
+ float reach=pow(clamp((0.56+0.44*cos((b*.011-usLive*.48) + sin(a*.013)))*(1.-d0),0.,1.),1.8);
+ float quiet=usMode<.5? .72 : 1.;
+ c+=usLight*reach*(f1*(1.-f0)*vec3(16.,22.,25.)+f2*(1.-f1)*vec3(23.,14.,8.))*quiet;
+ gl_FragColor=vec4(clamp(c/255.,0.,1.),1.);
+}
+</script></div></div>
+    <div class="gallery-tools" data-screen-controls aria-label="作品操作" data-i18n-aria="Artwork controls"><button type="button" data-mode="live">持續模擬</button><button type="button" data-mode="A">對照 A</button><button type="button" data-mode="B">對照 B</button><button type="button" data-pause>暫停</button><button type="button" data-light aria-pressed="true">後層光</button><p data-status>合成資料 · 靜圖備援</p></div>
+    <section class="gallery-notes" aria-label="作品說明" data-i18n-aria="Artwork notes">
+      <div lang="en" class="gallery-english-only gallery-i18n-summary"><strong>English summary</strong><p>An opening in the front screen reveals the second shadow beyond; backlighting reaches only the visible rear screen.</p><small>The original Chinese notes, draft critiques and numerical labels below are preserved. Some detailed controls and live readings may remain in Chinese.</small></div><section class="gallery-note"><h2>試了什麼</h2><div class="gallery-note-body"><p>先來的合成脈衝會留下變形，後一筆從已變形的位置繼續推。不是光先決定哪裡亮。</p></div></section>
+      <section class="gallery-note"><h2>看見什麼</h2><div class="gallery-note-body"><p>同總量的 A、B 前三筆相同，從第四筆才出現不同的遮蔽。前柵讓位後，後光才落到真的露出的條紋。</p></div></section>
+      <section class="gallery-note"><h2>來源與紀錄</h2><div class="gallery-note-body"><ul class="gallery-sources"><li><span class="private-archive-reference" aria-label="研究、程式與驗證 — 完整檔案未公開 / private archive" title="完整檔案未公開 / Private archive" data-private-archive="1">研究、程式與驗證</span></li><li><a href="/ink-field-gallery/studies/third-screen/">27 張試稿與無紋對照</a></li></ul></div></section>
+    </section>
+  <p class="public-archive-note" data-i18n-en="The public edition displays exhibition works and study previews. Full-resolution originals and private research files are not included; available draft previews are linked.">公開版提供展品與研究預覽；完整原圖與私人研究不在此版；已提供可公開的歷史圖稿預覽。</p></main>
+  <footer class="gallery-foot"><span>INK / FIELD · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
+<script src="player.js" defer></script></body>
+</html>

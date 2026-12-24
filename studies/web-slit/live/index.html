@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-Hant" class="gallery-shell"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title data-i18n-en="Whose Shore? | INK / FIELD">岸的歸屬｜離線共形切口</title>
+<style>html{color-scheme:dark}body{margin:0;background:#141718;color:#e8e5da;font:16px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px)}header{border-bottom:1px solid #383c39;padding-bottom:14px;display:flex;justify-content:space-between}h1{font:500 clamp(28px,5vw,49px)/1.2 Georgia,"Noto Serif TC",serif;margin:1.2em 0 .4em}a{color:inherit}p{max-width:70ch;color:#c7c8ba}figure{margin:1.5em 0}.stage{position:relative;aspect-ratio:1200/760;outline-offset:4px;overflow:hidden;background:#ded5c3}canvas,img{display:block;width:100%;height:100%;object-fit:contain}.stage img,.stage canvas{position:absolute;inset:0}.stage #labels{pointer-events:none}img[hidden],canvas[hidden]{display:none}button,input{font:inherit;color:inherit;border:1px solid #626760;border-radius:0;padding:7px 12px;background:#242825;min-width:0;box-sizing:border-box}button{cursor:pointer}button:focus-visible,input:focus-visible,.stage:focus-visible{outline:2px solid #f3e8bc;outline-offset:2px}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}input[type=number]{width:90px}.controls label{display:flex;align-items:center;gap:6px;max-width:100%;flex-wrap:wrap}figcaption{font-size:.88em;color:#b5b6a8;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding-top:8px}.num{font-variant-numeric:tabular-nums;color:#e7e5d8}.notes{border-top:1px solid #383c39;margin-top:2em;padding-top:1em}small{color:#b5b6a8}h2{font:500 25px/1.35 Georgia,"Noto Serif TC",serif}</style><link rel="stylesheet" href="/ink-field-gallery/gallery-shell.css"><link rel="stylesheet" href="/ink-field-gallery/gallery-i18n.css"><script src="/ink-field-gallery/gallery-i18n.js" defer></script></head><body class="gallery-page" data-gallery-shell="1"><header class="gallery-chrome"><a class="gallery-skip" href="#gallery-content">跳到作品</a><nav class="gallery-nav" aria-label="展廳分區" data-i18n-aria="Gallery sections"><span class="gallery-mark">造物無人</span><div class="gallery-tabs"><a href="/ink-field-gallery/">展廳</a><a href="/ink-field-gallery/reader/">電子書版</a><a href="/ink-field-gallery/web/">網頁版</a><a href="/ink-field-gallery/studies/" aria-current="location">版本紀錄</a></div><div id="gallery-language-switch" class="gallery-language" role="group" aria-label="Language / 語言"><button type="button" lang="zh-Hant" data-gallery-language="zh-Hant" aria-pressed="true">中文</button><button type="button" lang="en" data-gallery-language="en" aria-pressed="false" aria-label="English">EN</button></div></nav><a class="gallery-back" href="/ink-field-gallery/studies/web-slit/">← 回版本紀錄</a><div class="gallery-heading"><p class="gallery-kicker">Web · 程式重算 · 待展研究</p><h1 data-i18n-en="Whose Shore?">岸的歸屬</h1></div></header><main id="gallery-content" class="gallery-main"><div class="gallery-art"><p>本站只載入生成程式，畫面由合成資料即時重算；完整原圖請回版本簿開私人 GitHub。</p><figure><div class="stage" id="stage" tabindex="0" aria-label="岸的歸屬作品，空格暫停"><img id="preview" hidden alt="程式即時產生畫面"><canvas id="gl" hidden width="600" height="380" role="img" aria-label="即時共形切口與調和量著色器"></canvas><canvas id="flat" hidden width="390" height="247" role="img" aria-label="即時共形切口 Canvas 退路"></canvas><canvas id="labels" width="1200" height="760" aria-hidden="true"></canvas></div><figcaption><span class="num" id="value">50.0</span> 合成值 · <span class="num" id="count">08</span> 筆 · <span id="mode">運算中</span></figcaption></figure></div><div aria-label="作品操作" class="gallery-tools" data-i18n-aria="Artwork controls">
+<div class="controls"><button id="live">即時模擬</button><button id="fixedA">定格 A</button><button id="fixedB">定格 B</button><button id="runA">重播 A</button><button id="runB">重播 B</button><button id="pause" aria-pressed="false">暫停</button><button id="light" aria-pressed="true">關閉光照</button><label><input type="checkbox" id="reduce">減少動態</label></div>
+<div class="controls"><label>單筆模擬值 <input id="manual" type="number" step=".1" min="0" max="10" inputmode="decimal" value="5.2"></label><button id="send">加入</button><small id="status" aria-live="polite"></small></div>
+<small>定格 A／B 同為50.0，前三筆相同；從第四筆開始分岔。每筆 200 ms，170 ms 真切口容量過渡；固定重播每筆550 ms。最新八筆窗口：到期的舊切口真正收縮，新切口長出，而非對前後圖混色。色域按實際調和量分配，光只掃過新邊界的場。Canvas 退路忙時取最新狀態，不宣稱裝置幀率；減少動態可手動定格或降低變動頻率。空格暫停。</small>
+</div><section aria-label="作品說明" class="gallery-notes" data-i18n-aria="Artwork notes"><div lang="en" class="gallery-english-only gallery-i18n-summary"><strong>English summary</strong><p>Web shader research; version 41 is a candidate. Original files, critique and code retained.</p><small>The original Chinese notes, draft critiques and numerical labels below are preserved. Some detailed controls and live readings may remain in Chinese.</small></div><section class="gallery-note"><h2>試了什麼</h2><div class="gallery-note-body"><p>每筆脈衝依順序改變垂直切口的驅動位置與容量。共形映射把早期切口的兩側變成真實軸上的分段區間，晚到的切口可能分裂原區間。實際區間的 Poisson 核積分等於在該區間離開上半平面的調和量；全部區間與外部合計一。深青、赭紅與金色按事件歸屬，不是畫上去的裝飾。最新事件以小數容量連續生長，舊事件退場也實算。</p></div></section><section class="gallery-note"><h2>看見什麼</h2><div class="gallery-note-body"><p>使用固定樣本、重播或新模擬，比較同一生成場如何隨數值而變動。</p></div></section><section class="gallery-note"><h2>來源與紀錄</h2><div class="gallery-note-body"><p>純數學研究與模擬資料，不是實測流體、光學或生物模型。<a href="/ink-field-gallery/studies/web-slit/">原理及限制</a> · <a href="/ink-field-gallery/studies/web-slit/">逐稿自評</a> · <a href="/ink-field-gallery/studies/web-slit/">驗證</a></p></div></section></section><script>const MODEL="const A=[5.2,7.1,4.7,9.4,3.3,8.1,6.4,5.8], B=[5.2,7.1,4.7,3.3,9.4,8.1,5.8,6.4];\nconst clamp=(x,a,b)=>Math.max(a,Math.min(b,x));\nconst pal=[[22,48,49],[161,80,43],[52,106,110],[226,213,188],[207,164,91]], bg=[222,213,195];\nconst gp=j=>j%8<4?0:j%8<7?1:2;\nfunction events(seq){let mem=0;return seq.map((v,j)=>{let e={u:.6*Math.sin(j*2.4)+.27*mem+.19*(v-6.25),t:1.35*(.028+.005*v),j,v};mem=.57*mem+.43*(v-6.25);return e})}\nfunction state(seq,frac=1){return fromEvents(events(seq),frac)}\nfunction fromEvents(e,frac=1){\n  let recent=e.slice(-9).map(q=>({...q}));let total=0;\n  if(recent.length>8)recent[0].t*=1-frac;\n  if(recent.length)recent[recent.length-1].t*=frac;\n  if(recent.length){for(let i=0;i<recent.length;i++){let wt=i===recent.length-1?frac:(recent.length>8&&i===0?1-frac:1);total+=recent[i].v*wt}}\n  let I=[];\n  for(let k=0;k<recent.length;k++){\n    const {u,t,j}=recent[k];if(t<=0)continue;\n    let next=[];const g=(x,s)=>u+s*Math.sqrt((x-u)**2+4*t);\n    for(const [lo,hi,j0] of I){\n      if(lo<u&&Math.min(hi,u)>lo)next.push([g(lo,-1),g(Math.min(hi,u),-1),j0]);\n      if(hi>u&&hi>Math.max(lo,u))next.push([g(Math.max(lo,u),1),g(hi,1),j0]);\n    }\n    let h=2*Math.sqrt(t); next.push([u-h,u+h,j]);I=next.sort((a,b)=>a[0]-b[0]);\n  }\n  let last=recent.at(-1)?.j,prev=recent.at(-2)?.j;\n  return {steps:recent.map(q=>[q.u,q.t]),intervals:I.map(([lo,hi,j])=>[lo,hi,gp(j),j===last?frac:j===prev?1-frac:0,j]),total,n:Math.min(8,e.length)}\n}\nfunction uniforms(s){\n  const steps=new Float32Array(18),intervals=new Float32Array(72);\n  if(s.steps.length>9||s.intervals.length>18)throw new Error('bounds');\n  s.steps.forEach((it,k)=>steps.set(it,k*2));\n  s.intervals.forEach((it,k)=>intervals.set(it.slice(0,4),k*4));\n  return {steps,intervals}\n}\nconst iso=(v,px,w)=>{const delta=Math.abs(v-Math.floor(v+.5)),aa=clamp(px*.65,.01,.23);return clamp((w+aa-delta)/(2*aa),0,1)*(1-clamp((px-.1)/.17,0,1))};\nconst smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};\nconst rx=.72*Math.cos(.22),ry=.72*Math.sin(.22);\nfunction cpu(s,W,H,light=0,time=0,style=1,debug=false){\n const out=new Uint8ClampedArray(W*H*4), wins=new Uint8Array(W*H),runners=new Uint8Array(W*H),keepm=new Uint8Array(W*H), probs=debug?new Float32Array(W*H*5):null;\n const {steps,intervals}=s;const f=108;\n let rX=new Float64Array(5),rY=new Float64Array(5),mu=new Float64Array(5);\n for(let j=0;j<H;j++)for(let i=0;i<W;i++){\n   const X=(i+.5-W*.5)/H*2,Y=(H*.5-j-.5)/H*2;\n   const cx=X*rx-Y*ry-.08,cy=X*ry+Y*rx+.4,k=cx*cx+cy*cy;\n   let zx=-.7*cx/k,zy=.7*cy/k,bank=zy>=0?1:-1;\n   let zX=.7*(cx*cx-cy*cy)/(k*k),zY=-1.4*cx*cy/(k*k);\n   let dzx=zX*rx-zY*ry,dzy=zX*ry+zY*rx;if(bank<0)dzy=-dzy;\n   let a=zx,b=Math.abs(zy),dx=1,dy=0;\n   for(let it of steps){const u=it[0],t=it[1];if(t<=0)continue;\n     const vx=a-u,vy=b,qx=vx*vx-vy*vy+4*t,qy=2*vx*vy,mag=Math.hypot(qx,qy);\n     let x,y;\n     if(qx>=0){const ax=Math.sqrt(Math.max(0,(mag+qx)*.5));x=qy<0?-ax:ax;y=Math.abs(qy)/(2*Math.max(ax,1e-15))}\n     else{y=Math.sqrt(Math.max(0,(mag-qx)*.5));x=qy/(2*Math.max(y,1e-15))}\n     const zz=Math.max(x*x+y*y,1e-20),tx=(vx*x+vy*y)/zz,ty=(vy*x-vx*y)/zz;\n     const nx=dx*tx-dy*ty;dy=dx*ty+dy*tx;dx=nx;\n     a=u+x;b=y;\n   }\n   let gx=dx*dzx-dy*dzy,gy=dx*dzy+dy*dzx;\n   let y=Math.max(b,1e-9);mu.fill(0);rX.fill(0);rY.fill(0);\n   for(const [lo,hi,g,wt] of intervals){\n     if(hi<=lo)continue;\n     let xh=a-hi,xl=a-lo,dh=xh*xh+b*b,dl=xl*xl+b*b;\n     let pm=(Math.atan((hi-a)/y)-Math.atan((lo-a)/y))/Math.PI;\n     let dr=(xh/Math.max(dh,1e-20)-xl/Math.max(dl,1e-20))/Math.PI,di=(-b/Math.max(dh,1e-20)+b/Math.max(dl,1e-20))/Math.PI;\n     mu[g]+=(1-wt)*pm;mu[4]+=wt*pm;rX[g]+=(1-wt)*dr;rY[g]+=(1-wt)*di;rX[4]+=wt*dr;rY[4]+=wt*di;\n   }\n   mu[3]=1-mu[0]-mu[1]-mu[2]-mu[4];rX[3]=-rX[0]-rX[1]-rX[2]-rX[4];rY[3]=-rY[0]-rY[1]-rY[2]-rY[4];\n   for(let n=0;n<5;n++){let nx=rX[n]*gx-rY[n]*gy;rY[n]=rX[n]*gy+rY[n]*gx;rX[n]=nx}\n   let top=-1,sec=-1,id=0,rid=0;\n   for(let n=0;n<5;n++){let v=mu[n];if(v>=top){sec=top;rid=id;top=v;id=n}else if(v>=sec){sec=v;rid=n}}\n   let margin=top-sec,fr=Math.abs(X+.025)<1.45&&Math.abs(Y+.01)<.87&&b>1e-9,keep=fr&&margin>.021;\n   let at=j*W+i;wins[at]=id;runners[at]=rid;keepm[at]=+keep;\n   if(debug)for(let n=0;n<5;n++)probs[at*5+n]=mu[n];\n   let R=bg[0],G=bg[1],BL=bg[2];\n   if(fr){\n     let px=Math.hypot(rX[id],rY[id])*f*2/H,py=Math.hypot(rX[rid],rY[rid])*f*2/H;\n     let cur=iso(top*f,px,.045),run=iso(sec*f,py,.045),maj=iso(top*f/7,px/7,.032);\n     let line=Math.max(cur*.79,run*.43,maj*.32);\n     if(keep){let mat=pal[id],ink=(mat[0]+mat[1]+mat[2])/3<112?[229,216,183]:[33,47,44],mix=line*(id===3?.75:1);\n       R=mat[0]*(1-mix)+ink[0]*mix;G=mat[1]*(1-mix)+ink[1]*mix;BL=mat[2]*(1-mix)+ink[2]*mix;\n     }else{let mix=Math.max(cur*.35,run*.28);R=R*(1-mix)+114*mix;G=G*(1-mix)+114*mix;BL=BL*(1-mix)+100*mix}\n     if(light){let nx=.32*rY[4],ny=.32*rX[4]*bank,nd=(-nx*.45-ny*.32+.833)/Math.sqrt(1+nx*nx+ny*ny);\n       let wave=Math.exp(-(((mu[4]-(.22+.15*Math.sin(time*1.65)))/(.045+style*.018))**2)),active=smooth(.025,.12,mu[4])*(1-smooth(.36,.74,margin));\n       // JS grammar permits unary minus on result of squared explicitly as constructed below.\n       let gleam=light*active*wave*clamp(.45+nd*.55,0,1),mult=1+light*active*(nd-.833)*.25;R=R*mult+gleam*46;G=G*mult+gleam*35;BL=BL*mult+gleam*17;\n     }\n   }\n   out[at*4]=Math.floor(clamp(R,0,255)+.5);out[at*4+1]=Math.floor(clamp(G,0,255)+.5);out[at*4+2]=Math.floor(clamp(BL,0,255)+.5);out[at*4+3]=255;\n }\n return {out,wins,runners,keepm,probs}\n}\n"; const VERT="attribute vec2 point;\nvoid main(){gl_Position=vec4(point,0.0,1.0);}\n";const FRAG="precision highp float;\nuniform vec2 uSize;\nuniform vec2 uSteps[9]; // (drive, capacity), zero capacity is identity\nuniform vec4 uIntervals[18]; // lo, hi, base group, latest weight; zero width inactive\nuniform float uTime,uLight,uDebug,uFreq,uStyle;\nconst float PI=3.141592653589793;\nvec2 mul(vec2 a,vec2 b){return vec2(a.x*b.x-a.y*b.y,a.x*b.y+a.y*b.x);}\nvec2 conjc(vec2 a){return vec2(a.x,-a.y);}\nvec2 invc(vec2 a){return conjc(a)/max(dot(a,a),1.e-20);}\nvec2 rootH(vec2 q){\n float m=length(q);\n if(q.x>=0.){float x=sqrt(max(0.,.5*(m+q.x)));float y=abs(q.y)/(2.*max(x,1.e-15));return vec2(q.y<0.?-x:x,y);}\n float y=sqrt(max(0.,.5*(m-q.x)));return vec2(q.y/(2.*max(y,1.e-15)),y);\n}\nvoid candidate(float v,vec2 d,float id,inout float top,inout float sec,inout float w,inout float r,inout vec2 d1,inout vec2 d2){\n if(v>=top){sec=top;r=w;d2=d1;top=v;w=id;d1=d;}\n else if(v>=sec){sec=v;r=id;d2=d;}\n}\nfloat iso(float v,float px,float wd){float delta=abs(v-floor(v+.5));float aa=clamp(px*.65,.01,.23);return clamp((wd+aa-delta)/(2.*aa),0.,1.)*(1.-clamp((px-.1)/.17,0.,1.));}\nvec3 material(float id){\n if(id<.5)return vec3(22.,48.,49.);\n if(id<1.5)return vec3(161.,80.,43.);\n if(id<2.5)return vec3(52.,106.,110.);\n if(id<3.5)return vec3(226.,213.,188.);\n return vec3(207.,164.,91.);\n}\nvoid main(){\n vec2 xy=(gl_FragCoord.xy-uSize*.5)/uSize.y*2.;\n vec2 rot=.72*vec2(cos(.22),sin(.22)); vec2 c=mul(xy,rot)+vec2(-.08,.4);\n vec2 z=-.7*invc(c),dz=mul(.7*invc(mul(c,c)),rot);\n float bank=z.y>=0.?1.:-1.; vec2 w=vec2(z.x,abs(z.y)), d=vec2(1.,0.);\n for(int i=0;i<9;i++){\n   float u=uSteps[i].x,t=uSteps[i].y;\n   if(t>0.){\n     vec2 v=w-vec2(u,0.);vec2 root=rootH(mul(v,v)+vec2(4.*t,0.));d=mul(d,mul(v,invc(root)));w=root+vec2(u,0.);\n   }\n }\n vec2 phys=mul(d,bank>0.?dz:conjc(dz));float y=max(w.y,1.e-9);\n float m0=0.,m1=0.,m2=0.,m4=0.;vec2 d0=vec2(0.),d1=vec2(0.),d2=vec2(0.),d4=vec2(0.);\n for(int i=0;i<18;i++){\n  vec4 it=uIntervals[i];float lo=it.x,hi=it.y,g=it.z,wt=it.w;\n  if(hi>lo){\n   float pm=(atan((hi-w.x)/y)-atan((lo-w.x)/y))/PI;\n   vec2 der=(invc(w-vec2(hi,0.))-invc(w-vec2(lo,0.)))/PI;\n   if(g<.5){m0+=(1.-wt)*pm;d0+=(1.-wt)*der;}\n   else if(g<1.5){m1+=(1.-wt)*pm;d1+=(1.-wt)*der;}\n   else {m2+=(1.-wt)*pm;d2+=(1.-wt)*der;}\n   m4+=wt*pm;d4+=wt*der;\n  }\n }\n float m3=1.-m0-m1-m2-m4;vec2 d3=-d0-d1-d2-d4;\n d0=mul(d0,phys);d1=mul(d1,phys);d2=mul(d2,phys);d3=mul(d3,phys);d4=mul(d4,phys);\n float top=-1.,sec=-1.,id=0.,rid=0.;vec2 da=vec2(0.),db=vec2(0.);\n candidate(m0,d0,0.,top,sec,id,rid,da,db);\n candidate(m1,d1,1.,top,sec,id,rid,da,db);\n candidate(m2,d2,2.,top,sec,id,rid,da,db);\n candidate(m3,d3,3.,top,sec,id,rid,da,db);\n candidate(m4,d4,4.,top,sec,id,rid,da,db);\n float margin=top-sec;\n bool frame=abs(xy.x+.025)<1.45&&abs(xy.y+.01)<.87&&w.y>1.e-9;\n bool keep=frame&&margin>.021;\n if(uDebug>0.5){\n   if(uDebug<1.5)gl_FragColor=vec4(id/255.,rid/255.,(keep?1.:0.)/255.,1.);\n   else if(uDebug<2.5)gl_FragColor=vec4(clamp(vec3(m0,m1,m2),0.,1.),1.);\n   else gl_FragColor=vec4(clamp(vec3(m3,m4,margin),0.,1.),1.);\n   return;\n }\n float px=length(da)*uFreq*2./uSize.y,py=length(db)*uFreq*2./uSize.y;\n float cur=iso(top*uFreq,px,.045),run=iso(sec*uFreq,py,.045),maj=iso(top*uFreq/7.,px/7.,.032);\n float line=max(max(cur*.79,run*.43),maj*.32);\n vec3 col=vec3(222.,213.,195.);\n if(frame){\n  if(keep){\n    vec3 mat=material(id),ink=(mat.r+mat.g+mat.b)/3.<112.?vec3(229.,216.,183.):vec3(33.,47.,44.);\n    col=mix(mat,ink,line*((id>2.5&&id<3.5)?.75:1.));\n  }else col=mix(col,vec3(114.,114.,100.),max(cur*.35,run*.28));\n  float gx=d4.y,gy=d4.x*bank;\n  float nd=(-.32*gx*.45-.32*gy*.32+.833)/sqrt(1.+pow(.32*gx,2.)+pow(.32*gy,2.));\n  float wave=exp(-pow((m4-(.22+.15*sin(uTime*1.65)))/(.045+uStyle*.018),2.));\n  float active=smoothstep(.025,.12,m4)*(1.-smoothstep(.36,.74,margin));\n  float gleam=uLight*active*wave*clamp(.45+nd*.55,0.,1.);\n  col=col*(1.+uLight*active*(nd-.833)*.25)+gleam*vec3(46.,35.,17.);\n }\n gl_FragColor=vec4(clamp(col/255.,0.,1.),1.);\n}\n";
+const A=[5.2,7.1,4.7,9.4,3.3,8.1,6.4,5.8], B=[5.2,7.1,4.7,3.3,9.4,8.1,5.8,6.4];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const pal=[[22,48,49],[161,80,43],[52,106,110],[226,213,188],[207,164,91]], bg=[222,213,195];
+const gp=j=>j%8<4?0:j%8<7?1:2;
+function events(seq){let mem=0;return seq.map((v,j)=>{let e={u:.6*Math.sin(j*2.4)+.27*mem+.19*(v-6.25),t:1.35*(.028+.005*v),j,v};mem=.57*mem+.43*(v-6.25);return e})}
+function state(seq,frac=1){return fromEvents(events(seq),frac)}
+function fromEvents(e,frac=1){
+  let recent=e.slice(-9).map(q=>({...q}));let total=0;
+  if(recent.length>8)recent[0].t*=1-frac;
+  if(recent.length)recent[recent.length-1].t*=frac;
+  if(recent.length){for(let i=0;i<recent.length;i++){let wt=i===recent.length-1?frac:(recent.length>8&&i===0?1-frac:1);total+=recent[i].v*wt}}
+  let I=[];
+  for(let k=0;k<recent.length;k++){
+    const {u,t,j}=recent[k];if(t<=0)continue;
+    let next=[];const g=(x,s)=>u+s*Math.sqrt((x-u)**2+4*t);
+    for(const [lo,hi,j0] of I){
+      if(lo<u&&Math.min(hi,u)>lo)next.push([g(lo,-1),g(Math.min(hi,u),-1),j0]);
+      if(hi>u&&hi>Math.max(lo,u))next.push([g(Math.max(lo,u),1),g(hi,1),j0]);
+    }
+    let h=2*Math.sqrt(t); next.push([u-h,u+h,j]);I=next.sort((a,b)=>a[0]-b[0]);
+  }
+  let last=recent.at(-1)?.j,prev=recent.at(-2)?.j;
+  return {steps:recent.map(q=>[q.u,q.t]),intervals:I.map(([lo,hi,j])=>[lo,hi,gp(j),j===last?frac:j===prev?1-frac:0,j]),total,n:Math.min(8,e.length)}
+}
+function uniforms(s){
+  const steps=new Float32Array(18),intervals=new Float32Array(72);
+  if(s.steps.length>9||s.intervals.length>18)throw new Error('bounds');
+  s.steps.forEach((it,k)=>steps.set(it,k*2));
+  s.intervals.forEach((it,k)=>intervals.set(it.slice(0,4),k*4));
+  return {steps,intervals}
+}
+const iso=(v,px,w)=>{const delta=Math.abs(v-Math.floor(v+.5)),aa=clamp(px*.65,.01,.23);return clamp((w+aa-delta)/(2*aa),0,1)*(1-clamp((px-.1)/.17,0,1))};
+const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const rx=.72*Math.cos(.22),ry=.72*Math.sin(.22);
+function cpu(s,W,H,light=0,time=0,style=1,debug=false){
+ const out=new Uint8ClampedArray(W*H*4), wins=new Uint8Array(W*H),runners=new Uint8Array(W*H),keepm=new Uint8Array(W*H), probs=debug?new Float32Array(W*H*5):null;
+ const {steps,intervals}=s;const f=108;
+ let rX=new Float64Array(5),rY=new Float64Array(5),mu=new Float64Array(5);
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+   const X=(i+.5-W*.5)/H*2,Y=(H*.5-j-.5)/H*2;
+   const cx=X*rx-Y*ry-.08,cy=X*ry+Y*rx+.4,k=cx*cx+cy*cy;
+   let zx=-.7*cx/k,zy=.7*cy/k,bank=zy>=0?1:-1;
+   let zX=.7*(cx*cx-cy*cy)/(k*k),zY=-1.4*cx*cy/(k*k);
+   let dzx=zX*rx-zY*ry,dzy=zX*ry+zY*rx;if(bank<0)dzy=-dzy;
+   let a=zx,b=Math.abs(zy),dx=1,dy=0;
+   for(let it of steps){const u=it[0],t=it[1];if(t<=0)continue;
+     const vx=a-u,vy=b,qx=vx*vx-vy*vy+4*t,qy=2*vx*vy,mag=Math.hypot(qx,qy);
+     let x,y;
+     if(qx>=0){const ax=Math.sqrt(Math.max(0,(mag+qx)*.5));x=qy<0?-ax:ax;y=Math.abs(qy)/(2*Math.max(ax,1e-15))}
+     else{y=Math.sqrt(Math.max(0,(mag-qx)*.5));x=qy/(2*Math.max(y,1e-15))}
+     const zz=Math.max(x*x+y*y,1e-20),tx=(vx*x+vy*y)/zz,ty=(vy*x-vx*y)/zz;
+     const nx=dx*tx-dy*ty;dy=dx*ty+dy*tx;dx=nx;
+     a=u+x;b=y;
+   }
+   let gx=dx*dzx-dy*dzy,gy=dx*dzy+dy*dzx;
+   let y=Math.max(b,1e-9);mu.fill(0);rX.fill(0);rY.fill(0);
+   for(const [lo,hi,g,wt] of intervals){
+     if(hi<=lo)continue;
+     let xh=a-hi,xl=a-lo,dh=xh*xh+b*b,dl=xl*xl+b*b;
+     let pm=(Math.atan((hi-a)/y)-Math.atan((lo-a)/y))/Math.PI;
+     let dr=(xh/Math.max(dh,1e-20)-xl/Math.max(dl,1e-20))/Math.PI,di=(-b/Math.max(dh,1e-20)+b/Math.max(dl,1e-20))/Math.PI;
+     mu[g]+=(1-wt)*pm;mu[4]+=wt*pm;rX[g]+=(1-wt)*dr;rY[g]+=(1-wt)*di;rX[4]+=wt*dr;rY[4]+=wt*di;
+   }
+   mu[3]=1-mu[0]-mu[1]-mu[2]-mu[4];rX[3]=-rX[0]-rX[1]-rX[2]-rX[4];rY[3]=-rY[0]-rY[1]-rY[2]-rY[4];
+   for(let n=0;n<5;n++){let nx=rX[n]*gx-rY[n]*gy;rY[n]=rX[n]*gy+rY[n]*gx;rX[n]=nx}
+   let top=-1,sec=-1,id=0,rid=0;
+   for(let n=0;n<5;n++){let v=mu[n];if(v>=top){sec=top;rid=id;top=v;id=n}else if(v>=sec){sec=v;rid=n}}
+   let margin=top-sec,fr=Math.abs(X+.025)<1.45&&Math.abs(Y+.01)<.87&&b>1e-9,keep=fr&&margin>.021;
+   let at=j*W+i;wins[at]=id;runners[at]=rid;keepm[at]=+keep;
+   if(debug)for(let n=0;n<5;n++)probs[at*5+n]=mu[n];
+   let R=bg[0],G=bg[1],BL=bg[2];
+   if(fr){
+     let px=Math.hypot(rX[id],rY[id])*f*2/H,py=Math.hypot(rX[rid],rY[rid])*f*2/H;
+     let cur=iso(top*f,px,.045),run=iso(sec*f,py,.045),maj=iso(top*f/7,px/7,.032);
+     let line=Math.max(cur*.79,run*.43,maj*.32);
+     if(keep){let mat=pal[id],ink=(mat[0]+mat[1]+mat[2])/3<112?[229,216,183]:[33,47,44],mix=line*(id===3?.75:1);
+       R=mat[0]*(1-mix)+ink[0]*mix;G=mat[1]*(1-mix)+ink[1]*mix;BL=mat[2]*(1-mix)+ink[2]*mix;
+     }else{let mix=Math.max(cur*.35,run*.28);R=R*(1-mix)+114*mix;G=G*(1-mix)+114*mix;BL=BL*(1-mix)+100*mix}
+     if(light){let nx=.32*rY[4],ny=.32*rX[4]*bank,nd=(-nx*.45-ny*.32+.833)/Math.sqrt(1+nx*nx+ny*ny);
+       let wave=Math.exp(-(((mu[4]-(.22+.15*Math.sin(time*1.65)))/(.045+style*.018))**2)),active=smooth(.025,.12,mu[4])*(1-smooth(.36,.74,margin));
+       // JS grammar permits unary minus on result of squared explicitly as constructed below.
+       let gleam=light*active*wave*clamp(.45+nd*.55,0,1),mult=1+light*active*(nd-.833)*.25;R=R*mult+gleam*46;G=G*mult+gleam*35;BL=BL*mult+gleam*17;
+     }
+   }
+   out[at*4]=Math.floor(clamp(R,0,255)+.5);out[at*4+1]=Math.floor(clamp(G,0,255)+.5);out[at*4+2]=Math.floor(clamp(BL,0,255)+.5);out[at*4+3]=255;
+ }
+ return {out,wins,runners,keepm,probs}
+}
+
+/* no external dependencies. model and shader supplied by bundle.py. */
+(()=> {
+const $=id=>document.getElementById(id),glc=$('gl'),flat=$('flat'),overlay=$('labels'),preview=$('preview'),stage=$('stage');
+const ctx=flat.getContext('2d',{alpha:false}),labelctx=overlay.getContext('2d');
+let gl=null,prog=null,loc={},worker=null,busy=false,pending=null,generation=0,renderId=0,lastID=0;
+let seq=[],mem=0,next=0,mode='live',paused=false,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,light=!reduced;
+let t=0,last=performance.now(),started=-.2,dirty=true,lastDraw=-1,lastLabel=-1,rep=null,repIdx=0,geometryKey='',labelPos=null;
+let current=null,lastFrame=null,usedGL=false,loss=false;
+function setMode(v){mode=v;generation++;pending=null;dirty=true;geometryKey='';labelPos=null}
+function append(v){let j=next++;const u=.6*Math.sin(j*2.4)+.27*mem+.19*(v-6.25),cap=1.35*(.028+.005*v);mem=.57*mem+.43*(v-6.25);seq.push({u,t:cap,j,v});if(seq.length>9)seq.shift()}
+function reset(a){seq=[];mem=0;next=0;a.forEach(append);started=t-.25;dirty=true}
+function compile(kind,src){const sh=gl.createShader(kind);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
+function initGL(){
+ try{
+   gl=glc.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:false});
+   if(!gl)throw Error('no WebGL');
+   if(!gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision)throw Error('no highp float');
+   prog=gl.createProgram();gl.attachShader(prog,compile(gl.VERTEX_SHADER,VERT));gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(prog);
+   if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+   gl.useProgram(prog);
+   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+   let point=gl.getAttribLocation(prog,'point');gl.enableVertexAttribArray(point);gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
+   for(const n of ['uSize','uSteps[0]','uIntervals[0]','uTime','uLight','uDebug','uFreq','uStyle'])loc[n]=gl.getUniformLocation(prog,n);
+   if(Object.values(loc).some(x=>x===null))throw Error('missing uniform');
+   glc.hidden=false;flat.hidden=true;usedGL=true;loss=false;dirty=true;return true;
+ }catch(e){gl=null;usedGL=false;flat.hidden=false;glc.hidden=true;initWorker();return false}
+}
+function initWorker(){
+ if(worker||typeof Worker==='undefined')return;
+ try{
+  const code=MODEL+'\nself.onmessage=({data:m})=>{try{let r=cpu(m.s,m.w,m.h,m.light,m.t,1,false);self.postMessage({id:m.id,g:m.g,w:m.w,h:m.h,s:m.s,frac:m.frac,out:r.out.buffer,wins:r.wins.buffer,keep:r.keepm.buffer},[r.out.buffer,r.wins.buffer,r.keepm.buffer]);}catch(e){self.postMessage({id:m.id,g:m.g,error:String(e)})}}';
+  const url=URL.createObjectURL(new Blob([code],{type:'application/javascript'}));worker=new Worker(url);URL.revokeObjectURL(url);
+  worker.onmessage=({data:m})=>{busy=false;if(m.error){worker.terminate();worker=null;dirty=true}else if(m.g===generation&&m.id>lastID){drawFlat(m);lastID=m.id}if(pending&&worker){const a=pending;pending=null;dispatch(a)}};
+  worker.onerror=()=>{worker?.terminate();worker=null;busy=false;pending=null;dirty=true};
+ }catch(e){worker=null}
+}
+function dispatch(m){if(!worker)return;if(busy){pending=m;return;}busy=true;worker.postMessage(m)}
+function chooseLabel(wins,keep,w,h){
+ const candidates=[[72,525],[72,440],[100,580],[650,530],[465,530],[80,285],[760,310]];
+ function good(p){let x=Math.ceil(p[0]*w/1200),y=Math.ceil(p[1]*h/760),x1=Math.floor((p[0]+300)*w/1200),y1=Math.floor((p[1]+150)*h/760);if(x1>=w||y1>=h)return false;let yes=0,n=0;
+   for(let j=y;j<=y1;j++)for(let i=x;i<=x1;i++){yes+=wins[j*w+i]===3&&keep[j*w+i]===1;n++}return n>0&&yes/n>.995}
+ if(labelPos&&good(labelPos))return labelPos;
+ return candidates.find(good)||null;
+}
+function textLabel(s,p){
+ overlay.width=1200;overlay.height=760;labelctx.clearRect(0,0,1200,760);
+ if(!p)return;
+ const [x,y]=p;labelctx.fillStyle='#142b2b';labelctx.textBaseline='top';
+ labelctx.font='92px "DejaVu Sans Condensed", "Helvetica Neue", Arial, sans-serif';labelctx.fillText(s.total.toFixed(1),x,y);
+ labelctx.font='25px "Noto Serif TC", "Songti TC", Georgia, serif';labelctx.fillText('岸的歸屬',x+3,y+100);
+ labelctx.font='18px "Noto Serif TC", "Songti TC", Georgia, serif';labelctx.fillText(String(s.n).padStart(2,'0')+' / 模擬脈衝',x+135,y+104);
+}
+function status(s){$('value').textContent=s.total.toFixed(1);$('count').textContent=String(s.n).padStart(2,'0');$('mode').textContent=(usedGL?'GLSL':'Canvas')+' · '+(mode==='live'?'連續模擬':mode==='replay'?'固定重播':'定格')+(paused?' · 暫停':'');$('pause').textContent=paused?'繼續':'暫停';$('pause').setAttribute('aria-pressed',String(paused));$('light').textContent=light?'關閉光照':'開啟光照';$('light').setAttribute('aria-pressed',String(light))}
+function drawFlat(m){
+  const pixels=new Uint8ClampedArray(m.out),wins=new Uint8Array(m.wins),keep=new Uint8Array(m.keep);
+  if(flat.width!==m.w||flat.height!==m.h){flat.width=m.w;flat.height=m.h}
+  ctx.putImageData(new ImageData(pixels,m.w,m.h),0,0);labelPos=chooseLabel(wins,keep,m.w,m.h);textLabel(m.s,labelPos);status(m.s);preview.hidden=true;glc.hidden=true;flat.hidden=false;
+}
+function glDraw(s,frac){
+  const width=stage.clientWidth<500?390:600,height=Math.round(width*760/1200);
+  if(glc.width!==width||glc.height!==height){glc.width=width;glc.height=height}
+  gl.viewport(0,0,width,height);const u=uniforms(s);gl.uniform2f(loc.uSize,width,height);gl.uniform2fv(loc['uSteps[0]'],u.steps);gl.uniform4fv(loc['uIntervals[0]'],u.intervals);
+  gl.uniform1f(loc.uTime,reduced?.95:t+.95);gl.uniform1f(loc.uLight,light?1:0);gl.uniform1f(loc.uDebug,0);gl.uniform1f(loc.uFreq,108);gl.uniform1f(loc.uStyle,1);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  if(gl.isContextLost())throw Error('lost GL');
+  const key=seq.at(-1)?.j+':'+frac.toFixed(2);
+  if(key!==geometryKey&&(t-lastLabel>.09||dirty)){
+   const r=cpu(s,120,76,0,0,1,false);labelPos=chooseLabel(r.wins,r.keepm,120,76);geometryKey=key;lastLabel=t;
+  }
+  textLabel(s,labelPos);status(s);preview.hidden=true;flat.hidden=true;glc.hidden=false;
+}
+function draw(s,frac,force=false){
+ current=s;
+ if(usedGL){try{glDraw(s,frac);lastDraw=t;dirty=false;return}catch(e){usedGL=false;gl=null;loss=true;glc.hidden=true;flat.hidden=false;initWorker()}}
+ if(!force&&t-lastDraw<(worker?.055:.12))return;
+ const w=stage.clientWidth<500?600:(mode==='fixed'?1000:600),h=Math.round(w*760/1200),m={id:++renderId,g:generation,w,h,s,frac,light:light?1:0,t:reduced?.95:t+.95};
+ if(worker){dispatch(m)}else{const q=cpu(s,w,h,m.light,m.t,1,false);drawFlat({...m,out:q.out.buffer,wins:q.wins.buffer,keep:q.keepm.buffer});lastID=m.id}
+ lastDraw=t;dirty=false;
+}
+function controls(){
+ $('fixedA').onclick=()=>{setMode('fixed');reset(A);paused=true;draw(fromEvents(seq,1),1,true)};
+ $('fixedB').onclick=()=>{setMode('fixed');reset(B);paused=true;draw(fromEvents(seq,1),1,true)};
+ $('runA').onclick=()=>run(A);$('runB').onclick=()=>run(B);
+ $('live').onclick=()=>{setMode('live');if(!seq.length)reset(A);started=t-.25;paused=false;dirty=true};
+ $('pause').onclick=()=>{paused=!paused;dirty=true;status(current||fromEvents(seq,1))};
+ $('light').onclick=()=>{light=!light;dirty=true;draw(current||fromEvents(seq,1),1,true)};
+ $('reduce').onchange=()=>{reduced=$('reduce').checked;dirty=true;draw(current||fromEvents(seq,1),1,true)};
+ $('send').onclick=()=>{let v=$('manual').valueAsNumber;if(!Number.isFinite(v)||v<0||v>10){$('status').textContent='請輸入 0 至 10；空值不會加入。';return}
+   setMode('fixed');append(Math.round(v*10)/10);started=t-(reduced?.25:0);paused=false;dirty=true;$('status').textContent='已加入一筆模擬值。'};
+ document.addEventListener('keydown',e=>{if(e.code==='Space'&&(e.target===document.body||e.target===stage)){e.preventDefault();$('pause').click()}});
+ glc.addEventListener('webglcontextlost',e=>{e.preventDefault();usedGL=false;gl=null;loss=true;initWorker();dirty=true;draw(current||fromEvents(seq,1),1,true)});
+ glc.addEventListener('webglcontextrestored',()=>{if(initGL())dirty=true});
+ window.addEventListener('resize',()=>{dirty=true});$('reduce').checked=reduced;
+}
+function run(a){setMode('replay');rep=a;repIdx=1;reset([a[0]]);started=t;paused=false;dirty=true}
+function tick(now){
+ let delta=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
+ if(!paused&&!document.hidden)t+=delta;
+ const dur=reduced?1.0:mode==='replay'?.55:.20;
+ if(!paused&&t-started>=dur){
+  if(mode==='live'){append(Math.round((1.8+Math.random()*8)*10)/10);started=t;dirty=true}
+  else if(mode==='replay'){if(repIdx<rep.length){append(rep[repIdx++]);started=t;dirty=true}else{mode='fixed';started=t-.25;paused=true;dirty=true}}
+ }
+ const frac=reduced?1:Math.min(1,Math.max(0,(t-started)/.17));
+ if(dirty||(!paused&&t-lastDraw>(usedGL?.030:.06))){
+   const s=fromEvents(seq,frac);draw(s,frac,dirty);
+ }
+ requestAnimationFrame(tick);
+}
+controls();reset(A);
+if(reduced){mode='fixed';paused=true}initGL();draw(fromEvents(seq,1),1,true);requestAnimationFrame(tick);
+})();
+</script></main><footer class="gallery-foot"><span>INK / FIELD · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer></body></html>

@@ -1,0 +1,47 @@
+/* Restore the original ledger index. This is not the layout of individual work logs. */
+body.gallery-page.ledger-overview {
+  --exhibit-gutter: clamp(1.125rem, 5vw, 4.5rem);
+  --exhibit-width: calc(83rem - 2 * var(--exhibit-gutter));
+  background: var(--paper);
+  color: var(--ink);
+}
+.ledger-overview .gallery-heading {
+  padding-block: clamp(1.4rem, 5vw, 4rem) clamp(1.15rem, 3vw, 2.35rem);
+}
+.ledger-overview .gallery-heading .gallery-kicker {
+  color: var(--accent);
+  font: 700 .83rem/1.4 var(--mono);
+  letter-spacing: .08em;
+  margin: 0;
+}
+.ledger-overview .gallery-heading > h1 {
+  color: var(--ink);
+  font: 700 clamp(2.25rem, 6.5vw, 5.4rem)/1.12 var(--display);
+  letter-spacing: -.025em;
+  margin: .45rem 0 .9rem;
+}
+.ledger-overview .gallery-heading .ledger-deck {
+  max-width: 38em; margin: 0; color: var(--muted);
+}
+.ledger-overview .version-index .track {
+  gap: .5rem 1.5rem;
+  align-items: end;
+  padding-block: .85rem 1.15rem;
+  border-color: var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.ledger-overview .version-index .track h2 {
+  font: 700 clamp(1.45rem, 3vw, 2.35rem)/1.2 var(--display);
+  margin: 0 0 .35rem;
+}
+.ledger-overview .version-index .track p {
+  font: inherit; margin: 0; max-width: 38em; color: var(--muted);
+}
+.ledger-overview .version-index .track span {
+  align-self: center; white-space: nowrap; font-size: .86rem; color: var(--accent);
+}
+.ledger-overview .version-index .track:hover h2 { color: var(--accent); }
+@media(max-width:44rem) {
+  .ledger-overview .version-index .track { gap: .65rem; }
+}

@@ -1,0 +1,117 @@
+/* One frame for the space around the work; artwork colours stay untouched. */
+html.gallery-shell { color-scheme: dark; background: #111315; }
+body.gallery-page {
+  --exhibit-width: 72rem; --exhibit-gutter: clamp(1rem, 4vw, 3.5rem);
+  --exhibit-text: #e8e9e8; --exhibit-muted: #aeb5b8;
+  --exhibit-edge: #3b4548; --exhibit-accent: #b5e0cb;
+  display: block; width: auto; max-width: none; min-height: 100vh;
+  margin: 0; padding: 0; overflow-x: visible;
+  background: #111315; color: var(--exhibit-text);
+  font-family: system-ui, "Microsoft JhengHei", sans-serif; line-height: 1.58;
+}
+.gallery-page > .gallery-chrome, .gallery-page > .gallery-legacy, .gallery-page > main.gallery-main,
+.gallery-page > .gallery-foot {
+  box-sizing: border-box; width: 100%; max-width: calc(var(--exhibit-width) + 2 * var(--exhibit-gutter));
+  margin: 0 auto; padding-inline: var(--exhibit-gutter);
+}
+.gallery-page > .gallery-legacy { padding-block: 0; display: block; border: 0; background: transparent; }
+.gallery-page .gallery-main {
+  width: 100%; max-width: none; margin: 0; padding: 0; background: transparent; border: 0; min-height: 0;
+}
+.gallery-page > main.gallery-main { margin: 0 auto; padding-inline: var(--exhibit-gutter); }
+.gallery-page .gallery-chrome {
+  position: static; display: block; min-height: 0; padding-block: 0; border: 0; background: transparent; color: var(--exhibit-text);
+}
+.gallery-chrome .gallery-nav {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; column-gap: 1.25rem;
+  padding: .45rem 0; margin: 0; border: 0; border-bottom: 1px solid var(--exhibit-edge);
+}
+.gallery-nav .gallery-mark { font-size: .79rem; font-weight: 740; letter-spacing: .1em; color: var(--exhibit-text); }
+.gallery-nav .gallery-tabs { display: flex; align-items: center; flex-wrap: wrap; gap: 0 clamp(.6rem, 2vw, 1.35rem); }
+.gallery-page .gallery-nav a, .gallery-page a.gallery-back {
+  box-sizing: border-box; display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0;
+  border: 0; background: transparent; text-decoration: none; color: var(--exhibit-muted);
+}
+.gallery-page .gallery-nav a[aria-current="location"] { color: var(--exhibit-accent); text-decoration: underline; text-underline-offset: .35em; }
+.gallery-page :is(.gallery-nav a,.gallery-back):hover { color: var(--exhibit-text); text-decoration: underline; }
+.gallery-page .gallery-back { font-size: .85rem; margin-top: .4rem; }
+.gallery-page .gallery-heading { margin: 0; padding: clamp(.5rem, 1.8vw, 1.25rem) 0 clamp(.85rem, 2.5vw, 1.65rem); }
+.gallery-page .gallery-heading .gallery-kicker {
+  position: static; margin: 0 0 .35rem; padding: 0; color: var(--exhibit-muted);
+  font: .74rem/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .09em;
+}
+.gallery-page .gallery-heading > h1 {
+  position: static; display: block; width: auto; max-width: none; margin: 0; padding: 0;
+  color: var(--exhibit-text); background: transparent; inset: auto; transform: none; text-shadow: none;
+  font: 650 clamp(1.95rem, 4.2vw, 3.6rem)/1.08 system-ui, "Microsoft JhengHei", sans-serif; letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+.gallery-page .gallery-art { display: flow-root; min-width: 0; }
+.gallery-page .gallery-art > figure { margin-top: 0; }
+.gallery-page .gallery-art > :is(img,svg) { display: block; max-width: 100%; height: auto; }
+.gallery-page .gallery-tools {
+  min-width: 0; margin: .8rem 0 0; background: transparent; border: 0; padding: 0; display: grid; gap: .5rem;
+}
+.gallery-page .gallery-tools:empty { display: none; }
+.gallery-page .gallery-toolrow {
+  display: flex; flex-wrap: wrap; gap: .4rem .5rem; align-items: center; min-width: 0;
+}
+.gallery-page .gallery-status { color: var(--exhibit-muted); font-size: .86rem; display: flex; flex-wrap: wrap; gap: .35rem .65rem; }
+.gallery-page .gallery-status:empty { display: none; }
+.gallery-page :is(.gallery-toolrow,.gallery-notes) button {
+  box-sizing: border-box; margin: 0; min-height: 44px; max-width: 100%; min-width: 0; padding: .48rem .8rem;
+  border: 1px solid var(--exhibit-edge); border-radius: 4px; background: #1c2124; color: var(--exhibit-text);
+  font: 570 .87rem/1.35 system-ui, "Microsoft JhengHei", sans-serif;
+  text-align: center; white-space: normal; cursor: pointer;
+}
+.gallery-page :is(.gallery-toolrow,.gallery-notes) button[aria-pressed="true"] { border-color: #9bc9b4; background: #283a34; color: #edf8ef; }
+.gallery-page :is(.gallery-toolrow,.gallery-notes) button:hover:not(:disabled) { border-color: var(--exhibit-accent); }
+.gallery-page :is(.gallery-toolrow,.gallery-notes) button:disabled { cursor: default; opacity: .55; }
+.gallery-page :is(.gallery-chrome,.gallery-tools,.gallery-notes,.gallery-foot) :focus-visible { outline: 2px solid var(--exhibit-accent); outline-offset: 3px; }
+.gallery-page .gallery-notes {
+  display: block; margin: clamp(2rem, 5vw, 4rem) 0 0; padding: 0;
+  border: 0; border-top: 1px solid var(--exhibit-edge); background: transparent;
+}
+.gallery-page .gallery-note {
+  box-sizing: border-box; display: grid; grid-template-columns: minmax(5.75rem, 9rem) minmax(0, 1fr);
+  gap: .35rem 1.05rem; margin: 0; padding: .85rem 0; border: 0; border-bottom: 1px solid var(--exhibit-edge); background: transparent;
+}
+.gallery-page .gallery-note > h2 {
+  margin: 0; padding: 0; color: var(--exhibit-text); border: 0; background: transparent;
+  font: 670 .92rem/1.52 system-ui, "Microsoft JhengHei", sans-serif; letter-spacing: 0;
+}
+.gallery-page .gallery-note-body { min-width: 0; color: var(--exhibit-muted); overflow-wrap: anywhere; }
+.gallery-page .gallery-note-body > :first-child { margin-top: 0; }
+.gallery-page .gallery-note-body > :last-child { margin-bottom: 0; }
+.gallery-page .gallery-note a, .gallery-page .gallery-foot a { color: var(--exhibit-accent); text-underline-offset: .19em; }
+.gallery-page .gallery-sources { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin: 0; padding: 0; list-style: none; }
+.gallery-page .gallery-note summary { cursor: pointer; color: var(--exhibit-text); }
+.gallery-page .gallery-foot {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1rem;
+  background: transparent; border: 0; padding-block: 1.25rem 2rem;
+  font: .76rem/1.4 system-ui, sans-serif; color: var(--exhibit-muted);
+}
+.gallery-page .gallery-skip { position: absolute; z-index: 20; left: 1rem; top: -4rem; background: #151a19; color: #edf8ef; padding: .55rem .8rem; }
+.gallery-page .gallery-skip:focus { top: .4rem; }
+@media (max-width: 520px) {
+  .gallery-chrome .gallery-nav { column-gap: .65rem; padding-block: 0; }
+  .gallery-nav .gallery-mark { flex-basis: 100%; min-height: 24px; padding-top: .52rem; }
+  .gallery-page .gallery-note { grid-template-columns: minmax(0, 1fr); }
+}
+.gallery-page .gallery-tools > .gallery-toolrow {
+  width: auto; padding: 0; margin: 0; border: 0; background: transparent; color: inherit;
+}
+.gallery-page .gallery-tools :is(.readout,.status,.study,#frame,#status,#readings,#reading,#notice,.reading,#announcement) {
+  max-width: 100%; margin-block: 0;
+}
+/* The exhibition wordmark uses the same serif stack as the featured art title. */
+.gallery-page .gallery-nav .gallery-mark,
+.gallery-page .gallery-nav .gallery-home-title > h1 {
+  color: var(--exhibit-text);
+  font: 700 clamp(1.48rem, 3.2vw, 2.65rem)/1.12 "Noto Serif TC", "Songti TC", "Noto Serif CJK TC", "PMingLiU", Georgia, serif;
+  letter-spacing: -.025em;
+}
+.gallery-page .gallery-nav .gallery-home-title { margin: 0; padding: 0; }
+@media (max-width: 520px) {
+  .gallery-page .gallery-nav .gallery-mark { flex-basis: 100%; padding-top: .58rem; }
+}

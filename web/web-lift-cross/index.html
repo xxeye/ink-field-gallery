@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant" class="gallery-shell"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151817"><title data-i18n-en="What Remains in Low Frequencies | INK / FIELD">殘留在低頻｜可逆分層</title><style>html{color-scheme:dark}body{margin:0;background:#141718;color:#e8e5da;font:16px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px)}h1{font:500 clamp(28px,5vw,49px)/1.2 Georgia,"Noto Serif TC",serif}a{color:inherit}p{max-width:70ch}.stage{position:relative;aspect-ratio:1200/760;outline-offset:4px;overflow:hidden;background:#0f1416}.stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.stage #labels{pointer-events:none}canvas[hidden]{display:none!important}button,input{font:inherit;color:inherit;border:1px solid #626760;border-radius:0;padding:7px 12px;background:#242825;min-width:0;box-sizing:border-box}button{cursor:pointer}button:focus-visible,input:focus-visible,.stage:focus-visible{outline:2px solid #f3e8bc;outline-offset:2px}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}input[type=number]{width:80px}.controls label{display:flex;align-items:center;gap:6px;max-width:100%;flex-wrap:wrap}figure{margin:0}figcaption{font-size:.88em;color:#b5b6a8;min-height:2.2em;padding-top:8px;font-variant-numeric:tabular-nums}small{color:#b5b6a8}</style><link rel="stylesheet" href="/ink-field-gallery/gallery-shell.css"><link rel="stylesheet" href="/ink-field-gallery/gallery-i18n.css"><script src="/ink-field-gallery/gallery-i18n.js" defer></script></head><body class="gallery-page" data-gallery-shell="1"><header class="gallery-chrome"><a class="gallery-skip" href="#gallery-content">跳到作品</a><nav class="gallery-nav" aria-label="展廳分區" data-i18n-aria="Gallery sections"><span class="gallery-mark">造物無人</span><div class="gallery-tabs"><a href="/ink-field-gallery/">展廳</a><a href="/ink-field-gallery/reader/">電子書版</a><a href="/ink-field-gallery/web/" aria-current="location">網頁版</a><a href="/ink-field-gallery/studies/">版本紀錄</a></div><div id="gallery-language-switch" class="gallery-language" role="group" aria-label="Language / 語言"><button type="button" lang="zh-Hant" data-gallery-language="zh-Hant" aria-pressed="true">中文</button><button type="button" lang="en" data-gallery-language="en" aria-pressed="false" aria-label="English">EN</button></div></nav><a class="gallery-back" href="/ink-field-gallery/web/">← 回網頁版</a><div class="gallery-heading"><p class="gallery-kicker">網頁版 · 動態資料</p><h1 data-i18n-en="What Remains in Low Frequencies">殘留在低頻</h1></div></header><main class="gallery-main" id="gallery-content"><div class="gallery-art"><figure><div class="stage" id="stage" tabindex="0" role="img" aria-label="兩道可逆分層生成的交界；按空格暫停"><canvas id="cpu" width="390" height="247"></canvas><canvas id="gl" width="390" height="247"></canvas><canvas id="labels" aria-hidden="true" width="390" height="247"></canvas></div><figcaption id="status">正在重算可逆分層…</figcaption></figure></div><div class="gallery-tools" aria-label="作品操作" data-i18n-aria="Artwork controls"><div class="controls"><button id="caseA">定格 A</button><button id="caseB">定格 B</button><button id="replayA">重播 A</button><button id="replayB">重播 B</button><button id="live">即時模擬</button><button id="pause" aria-pressed="false">暫停</button><button id="light" aria-pressed="true">關著色</button><button id="reduced" aria-pressed="false">減少動態</button><label for="value">合成小數 <input id="value" type="number" min="0" max="10" step="0.1" value="8.7"></label><button id="add">追加</button></div></div><section class="gallery-notes" aria-label="作品說明" data-i18n-aria="Artwork notes"><div lang="en" class="gallery-english-only gallery-i18n-summary"><strong>English summary</strong><p>One signal splits into different scales; paper-white appears only where two reconstruction cuts meet. Bronze light reveals real scale differences.</p><small>The original Chinese notes, draft critiques and numerical labels below are preserved. Some detailed controls and live readings may remain in Chinese.</small></div><section class="gallery-note"><h2>試了什麼</h2><div class="gallery-note-body"><p>真正 CDF 5/3 提升分解與逆重建；兩道橫縱切面取同一訊號的低頻與細節層。真正的尺度不一致決定交會處的灰、銅與青印面，不是疊已完成的圖片。</p></div></section><section class="gallery-note"><h2>看見什麼</h2><div class="gallery-note-body"><p>固定 A／B 同為 50.0，前三筆完全相同，第四筆才分岔。光只落真正尺度差的材料；即時每 200ms 合成小數、170ms 真生成過渡，最舊訊號連續退印。未測實體GPU／Safari。</p></div></section><section class="gallery-note"><h2>來源與紀錄</h2><div class="gallery-note-body"><p><a href="/ink-field-gallery/studies/web-lift-cross/">37 份研究圖與取捨</a>　·　<span class="private-archive-reference" aria-label="生成程式、原圖、研究證據（私人 GitHub） — 完整檔案未公開 / private archive" title="完整檔案未公開 / Private archive" data-private-archive="1">生成程式、原圖、研究證據（私人 GitHub）</span></p></div></section></section><p class="public-archive-note" data-i18n-en="The public edition displays exhibition works and study previews. Full-resolution originals and private research files are not included; available draft previews are linked.">公開版提供展品與研究預覽；完整原圖與私人研究不在此版；已提供可公開的歷史圖稿預覽。</p></main><footer class="gallery-foot"><span>INK / FIELD · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer><script>
+const VERT="attribute vec2 p;\nvarying vec2 uv;\nvoid main(){gl_Position=vec4(p,0.,1.);uv=vec2(.5+.5*p.x,.5-.5*p.y);}\n";const FRAG="precision highp float;\nvarying vec2 uv;\nuniform sampler2D uBase;\nuniform sampler2D uMask;\nuniform float uTime;\nuniform float uLight;\nuniform float uMode;\nvoid main(){\n vec4 b=texture2D(uBase,uv);\n vec4 m=texture2D(uMask,uv);\n if(uLight<.5 || m.r<=0.){gl_FragColor=b;return;}\n // True scale-disagreement support, with signed residual orientation.\n // A virtual material response, not physically correct normal or ray tracing.\n vec2 q=2.*m.gb-1.;\n vec3 n=normalize(vec3(1.8*q.x,1.8*q.y,1.));\n vec3 L=normalize(vec3(cos(.53*uTime+.6),sin(.53*uTime+.6),.72));\n float sheen=pow(max(dot(n,L),0.),uMode<1.5?4.:7.);\n float broad=max(dot(n,L),0.);\n vec3 warm=vec3(.74,.47,.25);\n vec3 cool=vec3(.22,.43,.48);\n vec3 tint=m.g>.5?warm:cool;\n float am=uMode<1.5?.18:.29;\n vec3 outc=b.rgb + m.r*(am*(broad-.39)*tint + (uMode<1.5?.11:.19)*sheen*vec3(.93,.81,.64));\n gl_FragColor=vec4(clamp(outc,0.,1.),1.);\n}\n";const ENGINE_SOURCE="export const A=[4.2,5.8,6.1,8.2,3.7,7.9,9.1,5.0],B=[4.2,5.8,6.1,9.1,3.7,7.9,8.2,5.0];\nconst N=256,NN=N*N,PI=Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));\nconst ss=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};\nconst lerp=(a,b,t)=>a*(1-t)+b*t, mod=(x,n)=>((x%n)+n)%n;\nfunction oneDim(x,inverse=false){\n const n=x.length,h=n/2,out=new Float64Array(n),e=new Float64Array(h),d=new Float64Array(h);\n if(!inverse){\n   for(let j=0;j<h;j++)e[j]=x[2*j];\n   for(let j=0;j<h;j++)d[j]=x[2*j+1]-.5*(e[j]+e[(j+1)%h]);\n   for(let j=0;j<h;j++){out[j]=e[j]+.25*(d[j]+d[(j+h-1)%h]);out[h+j]=d[j]}\n }else{\n   for(let j=0;j<h;j++)d[j]=x[h+j];\n   for(let j=0;j<h;j++)e[j]=x[j]-.25*(d[j]+d[(j+h-1)%h]);\n   for(let j=0;j<h;j++){out[2*j]=e[j];out[2*j+1]=d[j]+.5*(e[j]+e[(j+1)%h])}\n }\n return out\n}\nfunction apply(a,k,axis,inverse){\n const temp=new Float64Array(k);\n for(let r=0;r<k;r++){\n  for(let j=0;j<k;j++)temp[j]=axis===1?a[r*N+j]:a[j*N+r];\n  const t=oneDim(temp,inverse);\n  for(let j=0;j<k;j++)a[axis===1?r*N+j:j*N+r]=t[j]\n }\n}\nexport function transform(s){const a=new Float64Array(s);for(let i=0;i<5;i++){let k=N>>i;apply(a,k,1,false);apply(a,k,0,false)}return a}\nexport function invert(w){const a=new Float64Array(w);for(let i=4;i>=0;i--){let k=N>>i;apply(a,k,0,true);apply(a,k,1,true)}return a}\nfunction coarse(w,k){let a=new Float64Array(NN);for(let y=0;y<k;y++)a.set(w.subarray(y*N,y*N+k),y*N);return invert(a)}\nconst scaffold=new Float64Array(NN)\nfor(let y=0;y<N;y++)for(let x=0;x<N;x++){let X=x/N-.5,Y=y/N-.5;scaffold[y*N+x]=.37*Math.sin(2*PI*(X*.94-Y*.42))+.23*Math.cos(2*PI*(Y*1.6+X*.37))}\nconst cache=new Map();\nfunction packet(j,v,mem){\n const key=[j,v,mem].join('|');if(cache.has(key))return cache.get(key);\n const a=new Float64Array(NN),cx=.32+.30*Math.sin(j*.83+mem*.88),cy=.5+.29*Math.cos(j*.63-mem*.92),th=j*.81+1.8*mem,co=Math.cos(th),si=Math.sin(th),w=.033+.023*v/10,l=.23+.07*v/10;\n for(let y=0;y<N;y++)for(let x=0;x<N;x++){\n  const dx=x/N-cx,dy=y/N-cy,u=dx*co+dy*si,z=-dx*si+dy*co;\n  let p=(u/l)**4;\n  const pulse=(Math.exp(-(((z-.035)/w)**2))-.72*Math.exp(-(((z+.055)/(w*1.3))**2)))*Math.exp(-p);\n  const pkt=Math.exp(-(((z+.02)/(.077+.012*v/10))**2)-((u/.20)**2))*Math.sin((z*.43+u*.13)*PI*(48+j%3*12));\n  a[y*N+x]=(.43+.07*v)*pulse+.22*pkt;\n }\n cache.set(key,a);while(cache.size>24)cache.delete(cache.keys().next().value);return a\n}\nexport function liveSignal(values,alpha=1){\n const s=new Float64Array(scaffold),n=values.length;let mem=0,total=0,active=0;\n for(let j=0;j<n;j++){\n  const v=values[j],f=j===n-1?alpha:1;if(!f)continue;\n  mem=mem+f*(.42*(v-5)/5-.42*mem);\n  const weight=f*(n>8&&j===n-9?1-alpha:1);\n  if(j<n-9||!weight)continue;\n  const p=packet(j,v,mem);for(let k=0;k<NN;k++)s[k]+=weight*p[k];\n  total+=v*weight;active++;\n }\n return {s,total,active}\n}\nfunction sample(a,x,y){let ix=x*N,iy=y*N,x0=Math.floor(ix),y0=Math.floor(iy),dx=ix-x0,dy=iy-y0;let X0=mod(x0,N),X1=(X0+1)%N,Y0=mod(y0,N),Y1=(Y0+1)%N;return lerp(lerp(a[Y0*N+X0],a[Y0*N+X1],dx),lerp(a[Y1*N+X0],a[Y1*N+X1],dx),dy)}\nconst navy=[15,22,27],iv=[224,219,201],rust=[163,78,43],blue=[52,105,111],gray=[132,135,126];\nfunction blend(rgb,c,a){rgb[0]=lerp(rgb[0],c[0],a);rgb[1]=lerp(rgb[1],c[1],a);rgb[2]=lerp(rgb[2],c[2],a)}\nexport function raster(values=A,alpha=1,size=600){\n const {s,total,active}=liveSignal(values,alpha),w=transform(s),c8=coarse(w,8),c16=coarse(w,16),c32=coarse(w,32),c64=coarse(w,64),full=invert(w),h=Math.round(size*760/1200),e=1.5/size;\n const V=[],H=[];\n for(let iy=0;iy<h;iy++){\n   const y=(iy+.5)/h,z=.5+(y-.5)*.79,xx=.37+.04*Math.sin(y*2.4),xx2=.69-.07*y;\n   const aa=sample(c8,xx,z),cc=sample(c32,xx,z),a2=sample(c8,xx2,z),c2=sample(c32,xx2,z);\n   let p=.69-.48*y+.21*aa,q=.80-.04*y+.19*a2,bp=p+.16*(cc-aa),bq=q+.14*(c2-a2);\n   const top=1-ss(.24,.38,y),bottom=ss(.72,.86,y),c=a=>a+top*Math.max(0,.34-a)-bottom*Math.max(0,a-.77);\n   [p,q,bp,bq]=[p,q,bp,bq].map(c);V[iy]=[p,q,bp,bq,1-ss(.30,.39,y),ss(.73,.85,y)];\n }\n for(let ix=0;ix<size;ix++){\n   const x=(ix+.5)/size,z2=.5+(x-.5)*.82,yy=.46+.075*Math.sin(x*3),yy2=.73-.06*x;\n   const A0=sample(c8,z2,yy),C0=sample(c32,z2,yy),A1=sample(c8,z2,yy2),C1=sample(c32,z2,yy2);\n   let r=.47-.21*x+.17*A0,t=.70-.21*x+.14*A1,br=r+.16*(C0-A0),bt=t+.12*(C1-A1);\n   const left=1-ss(.20,.32,x),right=ss(.76,.88,x),c=a=>a+left*Math.max(0,.37-a)-right*Math.max(0,a-.73);\n   [r,t,br,bt]=[r,t,br,bt].map(c);H[ix]=[r,t,br,bt,1-ss(.25,.32,x),ss(.75,.84,x)]\n }\n const base=new Uint8Array(size*h*4),mask=new Uint8Array(size*h*4);let Pn=0,Qn=0,Mn=0,maskn=0;\n const sup=(u,a,b)=>ss(-e,e,u-Math.min(a,b))*(1-ss(-e,e,u-Math.max(a,b)));\n let rgb=[0,0,0];\n for(let iy=0;iy<h;iy++)for(let ix=0;ix<size;ix++){\n   const x=(ix+.5)/size,y=(iy+.5)/h,[p,q,bp,bq,vt,vb]=V[iy],[r,t,br,bt,hl,hr]=H[ix],P=sup(x,p,q),Q=sup(y,r,t),B0=sup(x,bp,bq),D=sup(y,br,bt),m=P*Q,pl=Math.abs(P-B0),ql=Math.abs(Q-D);\n   const g=sample(c64,x,y),j=sample(c32,x,y),f=sample(full,x,y),mid=g-j,fine=f-g;\n   rgb[0]=iv[0];rgb[1]=iv[1];rgb[2]=iv[2];\n   blend(rgb,navy,P);blend(rgb,rust,Q*(1-P));blend(rgb,iv,m);blend(rgb,blue,Q*(1-P)*ss(-.03,.03,mid+.05));\n   blend(rgb,rust,pl*(1-Q));blend(rgb,blue,ql*(1-P));blend(rgb,navy,pl*Q*.7);blend(rgb,gray,ql*P*.65);\n   const dl=Math.min(Math.abs(x-p),Math.abs(x-q)),du=Math.min(Math.abs(y-r),Math.abs(y-t));\n   const r1=(1-ss(.012,.12,dl))*(1-P)*ss(.015,.095,Math.abs(mid)+.6*Math.abs(fine));\n   const r2=(1-ss(.015,.09,du))*Q*(1-P)*ss(.02,.085,Math.abs(mid));\n   const keep=(1-hl*vt)*(1-hr*vb),lx=mod(112*(y+.014*mid+.009*fine),1),ly=mod(112*(x+.013*mid+.011*fine),1);\n   const stroke=(1-ss(.065,.19,Math.abs(lx-.5)))*r1,stroke2=(1-ss(.050,.17,Math.abs(ly-.5)))*r2;\n   blend(rgb,navy,stroke*.78*keep);blend(rgb,iv,stroke2*.58*keep);\n   const center=ss(.06,.32,pl*Q+ql*P),lp=mod(145*(x+.032*mid+.011*fine)+.19*ss(-.025,.025,mid),1);\n   const engrave=(1-ss(.045,.15,Math.abs(lp-.5)))*center*ss(.012,.075,Math.abs(mid)+Math.abs(fine));\n   blend(rgb,iv,engrave*.33*keep);\n   const strength=clamp(pl*(1-Q)+ql*(1-P)+.65*(pl*Q+ql*P),0,1)*keep,K=4*(iy*size+ix);\n   for(let c=0;c<3;c++)base[K+c]=Math.floor(clamp(rgb[c]+.5,0,255));base[K+3]=255;\n   mask[K]=Math.floor(strength*255+.5);mask[K+1]=Math.floor(ss(-.14,.14,mid)*255+.5);mask[K+2]=Math.floor(ss(-.1,.1,fine)*255+.5);mask[K+3]=255;\n   if(P>.5)Pn++;if(Q>.5)Qn++;if(m>.5)Mn++;if(mask[K])maskn++;\n }\n let err=0;for(let i=0;i<NN;i++)err=Math.max(err,Math.abs(s[i]-full[i]));\n return {base,mask,width:size,height:h,total,active,P:Pn,Q:Qn,intersection:Mn,material:maskn,events:values.length,roundtrip_error:err}\n}\nif(typeof self!=='undefined'&&typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope){self.onmessage=e=>{const {values,alpha,size,tag}=e.data;const t=raster(values,alpha,size);self.postMessage({...t,tag},[t.base.buffer,t.mask.buffer])}}\n";
+const A=[4.2,5.8,6.1,8.2,3.7,7.9,9.1,5.0],B=[4.2,5.8,6.1,9.1,3.7,7.9,8.2,5.0];
+const N=256,NN=N*N,PI=Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ss=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a*(1-t)+b*t, mod=(x,n)=>((x%n)+n)%n;
+function oneDim(x,inverse=false){
+ const n=x.length,h=n/2,out=new Float64Array(n),e=new Float64Array(h),d=new Float64Array(h);
+ if(!inverse){
+   for(let j=0;j<h;j++)e[j]=x[2*j];
+   for(let j=0;j<h;j++)d[j]=x[2*j+1]-.5*(e[j]+e[(j+1)%h]);
+   for(let j=0;j<h;j++){out[j]=e[j]+.25*(d[j]+d[(j+h-1)%h]);out[h+j]=d[j]}
+ }else{
+   for(let j=0;j<h;j++)d[j]=x[h+j];
+   for(let j=0;j<h;j++)e[j]=x[j]-.25*(d[j]+d[(j+h-1)%h]);
+   for(let j=0;j<h;j++){out[2*j]=e[j];out[2*j+1]=d[j]+.5*(e[j]+e[(j+1)%h])}
+ }
+ return out
+}
+function apply(a,k,axis,inverse){
+ const temp=new Float64Array(k);
+ for(let r=0;r<k;r++){
+  for(let j=0;j<k;j++)temp[j]=axis===1?a[r*N+j]:a[j*N+r];
+  const t=oneDim(temp,inverse);
+  for(let j=0;j<k;j++)a[axis===1?r*N+j:j*N+r]=t[j]
+ }
+}
+function transform(s){const a=new Float64Array(s);for(let i=0;i<5;i++){let k=N>>i;apply(a,k,1,false);apply(a,k,0,false)}return a}
+function invert(w){const a=new Float64Array(w);for(let i=4;i>=0;i--){let k=N>>i;apply(a,k,0,true);apply(a,k,1,true)}return a}
+function coarse(w,k){let a=new Float64Array(NN);for(let y=0;y<k;y++)a.set(w.subarray(y*N,y*N+k),y*N);return invert(a)}
+const scaffold=new Float64Array(NN)
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){let X=x/N-.5,Y=y/N-.5;scaffold[y*N+x]=.37*Math.sin(2*PI*(X*.94-Y*.42))+.23*Math.cos(2*PI*(Y*1.6+X*.37))}
+const cache=new Map();
+function packet(j,v,mem){
+ const key=[j,v,mem].join('|');if(cache.has(key))return cache.get(key);
+ const a=new Float64Array(NN),cx=.32+.30*Math.sin(j*.83+mem*.88),cy=.5+.29*Math.cos(j*.63-mem*.92),th=j*.81+1.8*mem,co=Math.cos(th),si=Math.sin(th),w=.033+.023*v/10,l=.23+.07*v/10;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const dx=x/N-cx,dy=y/N-cy,u=dx*co+dy*si,z=-dx*si+dy*co;
+  let p=(u/l)**4;
+  const pulse=(Math.exp(-(((z-.035)/w)**2))-.72*Math.exp(-(((z+.055)/(w*1.3))**2)))*Math.exp(-p);
+  const pkt=Math.exp(-(((z+.02)/(.077+.012*v/10))**2)-((u/.20)**2))*Math.sin((z*.43+u*.13)*PI*(48+j%3*12));
+  a[y*N+x]=(.43+.07*v)*pulse+.22*pkt;
+ }
+ cache.set(key,a);while(cache.size>24)cache.delete(cache.keys().next().value);return a
+}
+function liveSignal(values,alpha=1){
+ const s=new Float64Array(scaffold),n=values.length;let mem=0,total=0,active=0;
+ for(let j=0;j<n;j++){
+  const v=values[j],f=j===n-1?alpha:1;if(!f)continue;
+  mem=mem+f*(.42*(v-5)/5-.42*mem);
+  const weight=f*(n>8&&j===n-9?1-alpha:1);
+  if(j<n-9||!weight)continue;
+  const p=packet(j,v,mem);for(let k=0;k<NN;k++)s[k]+=weight*p[k];
+  total+=v*weight;active++;
+ }
+ return {s,total,active}
+}
+function sample(a,x,y){let ix=x*N,iy=y*N,x0=Math.floor(ix),y0=Math.floor(iy),dx=ix-x0,dy=iy-y0;let X0=mod(x0,N),X1=(X0+1)%N,Y0=mod(y0,N),Y1=(Y0+1)%N;return lerp(lerp(a[Y0*N+X0],a[Y0*N+X1],dx),lerp(a[Y1*N+X0],a[Y1*N+X1],dx),dy)}
+const navy=[15,22,27],iv=[224,219,201],rust=[163,78,43],blue=[52,105,111],gray=[132,135,126];
+function blend(rgb,c,a){rgb[0]=lerp(rgb[0],c[0],a);rgb[1]=lerp(rgb[1],c[1],a);rgb[2]=lerp(rgb[2],c[2],a)}
+function raster(values=A,alpha=1,size=600){
+ const {s,total,active}=liveSignal(values,alpha),w=transform(s),c8=coarse(w,8),c16=coarse(w,16),c32=coarse(w,32),c64=coarse(w,64),full=invert(w),h=Math.round(size*760/1200),e=1.5/size;
+ const V=[],H=[];
+ for(let iy=0;iy<h;iy++){
+   const y=(iy+.5)/h,z=.5+(y-.5)*.79,xx=.37+.04*Math.sin(y*2.4),xx2=.69-.07*y;
+   const aa=sample(c8,xx,z),cc=sample(c32,xx,z),a2=sample(c8,xx2,z),c2=sample(c32,xx2,z);
+   let p=.69-.48*y+.21*aa,q=.80-.04*y+.19*a2,bp=p+.16*(cc-aa),bq=q+.14*(c2-a2);
+   const top=1-ss(.24,.38,y),bottom=ss(.72,.86,y),c=a=>a+top*Math.max(0,.34-a)-bottom*Math.max(0,a-.77);
+   [p,q,bp,bq]=[p,q,bp,bq].map(c);V[iy]=[p,q,bp,bq,1-ss(.30,.39,y),ss(.73,.85,y)];
+ }
+ for(let ix=0;ix<size;ix++){
+   const x=(ix+.5)/size,z2=.5+(x-.5)*.82,yy=.46+.075*Math.sin(x*3),yy2=.73-.06*x;
+   const A0=sample(c8,z2,yy),C0=sample(c32,z2,yy),A1=sample(c8,z2,yy2),C1=sample(c32,z2,yy2);
+   let r=.47-.21*x+.17*A0,t=.70-.21*x+.14*A1,br=r+.16*(C0-A0),bt=t+.12*(C1-A1);
+   const left=1-ss(.20,.32,x),right=ss(.76,.88,x),c=a=>a+left*Math.max(0,.37-a)-right*Math.max(0,a-.73);
+   [r,t,br,bt]=[r,t,br,bt].map(c);H[ix]=[r,t,br,bt,1-ss(.25,.32,x),ss(.75,.84,x)]
+ }
+ const base=new Uint8Array(size*h*4),mask=new Uint8Array(size*h*4);let Pn=0,Qn=0,Mn=0,maskn=0;
+ const sup=(u,a,b)=>ss(-e,e,u-Math.min(a,b))*(1-ss(-e,e,u-Math.max(a,b)));
+ let rgb=[0,0,0];
+ for(let iy=0;iy<h;iy++)for(let ix=0;ix<size;ix++){
+   const x=(ix+.5)/size,y=(iy+.5)/h,[p,q,bp,bq,vt,vb]=V[iy],[r,t,br,bt,hl,hr]=H[ix],P=sup(x,p,q),Q=sup(y,r,t),B0=sup(x,bp,bq),D=sup(y,br,bt),m=P*Q,pl=Math.abs(P-B0),ql=Math.abs(Q-D);
+   const g=sample(c64,x,y),j=sample(c32,x,y),f=sample(full,x,y),mid=g-j,fine=f-g;
+   rgb[0]=iv[0];rgb[1]=iv[1];rgb[2]=iv[2];
+   blend(rgb,navy,P);blend(rgb,rust,Q*(1-P));blend(rgb,iv,m);blend(rgb,blue,Q*(1-P)*ss(-.03,.03,mid+.05));
+   blend(rgb,rust,pl*(1-Q));blend(rgb,blue,ql*(1-P));blend(rgb,navy,pl*Q*.7);blend(rgb,gray,ql*P*.65);
+   const dl=Math.min(Math.abs(x-p),Math.abs(x-q)),du=Math.min(Math.abs(y-r),Math.abs(y-t));
+   const r1=(1-ss(.012,.12,dl))*(1-P)*ss(.015,.095,Math.abs(mid)+.6*Math.abs(fine));
+   const r2=(1-ss(.015,.09,du))*Q*(1-P)*ss(.02,.085,Math.abs(mid));
+   const keep=(1-hl*vt)*(1-hr*vb),lx=mod(112*(y+.014*mid+.009*fine),1),ly=mod(112*(x+.013*mid+.011*fine),1);
+   const stroke=(1-ss(.065,.19,Math.abs(lx-.5)))*r1,stroke2=(1-ss(.050,.17,Math.abs(ly-.5)))*r2;
+   blend(rgb,navy,stroke*.78*keep);blend(rgb,iv,stroke2*.58*keep);
+   const center=ss(.06,.32,pl*Q+ql*P),lp=mod(145*(x+.032*mid+.011*fine)+.19*ss(-.025,.025,mid),1);
+   const engrave=(1-ss(.045,.15,Math.abs(lp-.5)))*center*ss(.012,.075,Math.abs(mid)+Math.abs(fine));
+   blend(rgb,iv,engrave*.33*keep);
+   const strength=clamp(pl*(1-Q)+ql*(1-P)+.65*(pl*Q+ql*P),0,1)*keep,K=4*(iy*size+ix);
+   for(let c=0;c<3;c++)base[K+c]=Math.floor(clamp(rgb[c]+.5,0,255));base[K+3]=255;
+   mask[K]=Math.floor(strength*255+.5);mask[K+1]=Math.floor(ss(-.14,.14,mid)*255+.5);mask[K+2]=Math.floor(ss(-.1,.1,fine)*255+.5);mask[K+3]=255;
+   if(P>.5)Pn++;if(Q>.5)Qn++;if(m>.5)Mn++;if(mask[K])maskn++;
+ }
+ let err=0;for(let i=0;i<NN;i++)err=Math.max(err,Math.abs(s[i]-full[i]));
+ return {base,mask,width:size,height:h,total,active,P:Pn,Q:Qn,intersection:Mn,material:maskn,events:values.length,roundtrip_error:err}
+}
+if(typeof self!=='undefined'&&typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope){self.onmessage=e=>{const {values,alpha,size,tag}=e.data;const t=raster(values,alpha,size);self.postMessage({...t,tag},[t.base.buffer,t.mask.buffer])}}
+
+const cpu=document.getElementById('cpu'),gcanvas=document.getElementById('gl'),labels=document.getElementById('labels'),stage=document.getElementById('stage'),status=document.getElementById('status');
+const ctx=cpu.getContext('2d',{alpha:false}),labelctx=labels.getContext('2d');
+const get=id=>document.getElementById(id),now=()=>performance.now();
+let gl=null,prog=null,textures=[],last=null,worker=null,busy=false,pending=null,tag=0,shownTag=-1;
+let hist=A.slice(),alpha=1,mode='定格 A',paused=false,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,light=true,run=false,eventStart=0,nextAt=0,period=200,duration=170,frozen=0,seq=null,replayIndex=0,seed=123487;
+function initGL(){
+ try{
+  gl=gcanvas.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});
+  if(!gl)return false;
+  let sh=(type,src)=>{let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
+  prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VERT));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);let loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  for(let i=0;i<2;i++){textures[i]=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,textures[i]);[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST));[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.uniform1i(gl.getUniformLocation(prog,i?'uMask':'uBase'),i)}
+  return true
+ }catch(e){gl=null;return false}
+}
+initGL();
+gcanvas.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;gcanvas.hidden=true;cpu.hidden=false;updateStatus()});
+function drawLabels(r){
+ let c=labelctx,k=r.width/1200;labels.width=r.width;labels.height=r.height;c.clearRect(0,0,r.width,r.height);c.scale(k,k);c.fillStyle='#0f161b';c.textBaseline='top';
+ c.font='62px "Noto Serif CJK TC","Noto Serif TC",Georgia,serif';c.fillText('殘留在',72,55);
+ c.font='76px "Noto Serif CJK TC","Noto Serif TC",Georgia,serif';c.fillText('低頻',72,126);
+ c.font='18px "Noto Sans TC",system-ui,sans-serif';c.fillText('合成訊號 / LIFTING',75,222);
+ c.textAlign='right';c.font='bold 64px "Arial Narrow","DejaVu Sans",sans-serif';c.fillText(r.total.toFixed(1),1136,620);
+ c.font='19px "Noto Sans TC",system-ui,sans-serif';c.fillText('合成累計',1136,698);c.textAlign='left';
+}
+function drawLight(time){
+ if(!gl||!last||!light){gcanvas.hidden=true;cpu.hidden=false;return}
+ gcanvas.hidden=false;cpu.hidden=true;gl.useProgram(prog);gl.viewport(0,0,gcanvas.width,gcanvas.height);
+ gl.uniform1f(gl.getUniformLocation(prog,'uTime'),time);gl.uniform1f(gl.getUniformLocation(prog,'uMode'),2);gl.uniform1f(gl.getUniformLocation(prog,'uLight'),1);
+ gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
+}
+function updateStatus(){
+ if(!last)return;
+ status.textContent=mode+' · '+last.total.toFixed(1)+' / 最近至多 8 筆（含分數） · 相交 '+last.intersection+' 像素 · '+(gl&&light?'局部材光':'平面退路')+(paused?' · 已暫停':'');
+ stage.dataset.total=last.total.toFixed(1);stage.dataset.intersection=String(last.intersection);stage.dataset.width=String(last.width);stage.dataset.events=String(last.events??hist.length);stage.dataset.mode=mode;stage.dataset.paused=String(paused);
+}
+function present(r){
+ last=r;cpu.width=r.width;cpu.height=r.height;ctx.putImageData(new ImageData(new Uint8ClampedArray(r.base),r.width,r.height),0,0);
+ if(gl){
+  gcanvas.width=r.width;gcanvas.height=r.height;gl.useProgram(prog);
+  [r.base,r.mask].forEach((a,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,textures[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,r.width,r.height,0,gl.RGBA,gl.UNSIGNED_BYTE,a)});
+ }
+ drawLabels(r);drawLight((paused?frozen:now())/1000);updateStatus();
+}
+function sizeFor(fixed){return fixed?(stage.clientWidth>700?1200:600):390}
+function local(t){return {...raster(t.values,t.alpha,t.size),tag:t.tag,events:t.values.length}}
+function send(t){
+ busy=true;if(worker){worker.postMessage(t);return}
+ setTimeout(()=>finish(local(t)),0)
+}
+function finish(r){
+ busy=false;if(r.tag>=shownTag&&r.tag>=minimumTag){shownTag=r.tag;present(r)}
+ if(pending){let t=pending;pending=null;send(t)}
+}
+let minimumTag=0;
+function request(fixed=false,force=false){
+ const t={values:hist.slice(),alpha,size:sizeFor(fixed),tag:++tag};
+ // on a deliberate control change suppress old frames immediately, but let Worker finish.
+ if(force)minimumTag=t.tag;
+ if(busy)pending=t;else send(t)
+}
+try{
+ if(typeof Worker!=='undefined'){
+  const blob=new Blob([ENGINE_SOURCE],{type:'text/javascript'});
+  worker=new Worker(URL.createObjectURL(blob),{type:'module'});
+  worker.onmessage=e=>finish(e.data);
+  worker.onerror=()=>{worker.terminate();worker=null;busy=false;pending=null;request(!run,true)}
+  stage.dataset.worker='true';
+ }
+}catch(e){worker=null;stage.dataset.worker='false'}
+function random(){seed=(1664525*seed+1013904223)>>>0;return Math.round((seed/4294967296)*100)/10}
+function restoreButtons(){
+ get('pause').textContent=paused?'繼續':'暫停';get('pause').setAttribute('aria-pressed',String(paused));
+ get('light').textContent=light?'關著色':'開著色';get('light').setAttribute('aria-pressed',String(light));
+ get('reduced').setAttribute('aria-pressed',String(reduced));get('reduced').textContent=reduced?'恢復動態':'減少動態'
+}
+function fixed(which){
+ run=false;paused=true;seq=null;hist=(which==='A'?A:B).slice();alpha=1;mode='定格 '+which;frozen=1500;restoreButtons();request(true,true);updateStatus()
+}
+function startLive(){
+ if(reduced)reduced=false;
+ mode='即時模擬';run=true;paused=false;seq=null;period=200;duration=170;alpha=1;eventStart=now()-duration;nextAt=now()+period;restoreButtons();request(false,true)
+}
+function replay(which){
+ reduced=false;mode='重播 '+which;run=true;paused=false;hist=[];alpha=1;seq=(which==='A'?A:B).slice();replayIndex=0;period=550;duration=380;eventStart=now()-duration;nextAt=now()+25;restoreButtons();request(false,true)
+}
+function pause(){
+ if(!run){paused=!paused;frozen=now();restoreButtons();if(last)drawLight(frozen/1000);updateStatus();return}
+ if(paused){let dt=now()-frozen;eventStart+=dt;nextAt+=dt;paused=false}else{paused=true;frozen=now()}
+ restoreButtons();if(paused)request(true,true);else request(false,true);updateStatus()
+}
+function addValue(){
+ const v=Number(get('value').value);if(!Number.isFinite(v)||v<0||v>10||get('value').value.trim()==='')return;
+ hist.push(Math.round(v*10)/10);alpha=1;run=false;seq=null;paused=true;frozen=1500;mode='手動追加';restoreButtons();request(true,true)
+}
+get('caseA').onclick=()=>fixed('A');get('caseB').onclick=()=>fixed('B');
+get('replayA').onclick=()=>replay('A');get('replayB').onclick=()=>replay('B');get('live').onclick=startLive;get('pause').onclick=pause;get('add').onclick=addValue;
+get('light').onclick=()=>{light=!light;restoreButtons();drawLight((paused?frozen:now())/1000);updateStatus()};
+get('reduced').onclick=()=>{reduced=!reduced;if(reduced){run=false;paused=true;frozen=now();alpha=1;mode='減少動態';request(true,true)}else startLive();restoreButtons();updateStatus()};
+stage.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();pause()}});
+get('value').addEventListener('keydown',e=>{if(e.key==='Enter')addValue()});
+let lastReq=-1;
+function tick(t){
+ if(run&&!paused){
+   let advanced=false,was=alpha;
+   while(t>=nextAt){
+    if(seq&&replayIndex>=seq.length){run=false;paused=true;alpha=1;frozen=1500;mode='定格 '+(seq===null?'':(seq[3]===A[3]?'A':'B'));seq=null;restoreButtons();request(true,true);break}
+    hist.push(seq?seq[replayIndex++]:random());eventStart=nextAt;nextAt+=period;advanced=true;
+   }
+   if(run){
+     alpha=clamp((t-eventStart)/duration,0,1);
+     if(advanced||Math.abs(was-alpha)>.001||t-lastReq>=80&&alpha<1){
+       // At most about 12 requested states per second; every arrived event remains in history,
+       // a busy Worker retains only the latest presentation request.
+       if(advanced||t-lastReq>=75||alpha===1){request(false);lastReq=t}
+     }
+   }
+ }
+ if(!paused&&!reduced&&light&&gl)drawLight(t/1000)
+ requestAnimationFrame(tick)
+}
+// first real frame on load without waiting for an external image/network.
+const initial=raster(A,1,390);present({...initial,events:8});restoreButtons();
+if(!reduced){startLive()}else{paused=true;frozen=1500;request(true,true);restoreButtons()}
+requestAnimationFrame(tick);
+
+</script></body></html>

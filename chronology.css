@@ -1,0 +1,53 @@
+.gallery-page .chronology-reader .art-kind {
+  display: block; margin: 0 0 .3rem; color: var(--exhibit-muted);
+  font: .72rem/1.4 system-ui,sans-serif; letter-spacing: .07em;
+}
+.gallery-page .chronology-reader li { min-width: 0; }
+.gallery-page .chronology-reader h3 { margin: .5rem 0 0; }
+.gallery-page .chronology-reader p { margin: .35rem 0 0; }
+.gallery-page .chronology-reader .legacy-jump { display: block; scroll-margin-top: .65rem; }
+.gallery-page .chronology-reader .art-origin {
+  border: 0; margin: .35rem 0 0; padding: 0; max-width: 100%;
+}
+.gallery-page .chronology-reader .art-origin summary {
+  min-height: 44px; padding: .5rem 0; cursor: pointer; color: var(--exhibit-muted);
+}
+.gallery-page .chronology-reader .art-origin img { margin-top: .25rem; }
+.gallery-page .chronology-reader .art-origin[open] { padding-bottom: .4rem; }
+
+/* Reader chronology is a collection of cards, not the old two-child compact rows.
+   The older max-content second track is unsafe for multiple links and summaries
+   (on iPhone it compressed the image/title to a single narrow column). */
+.gallery-page .chronology-reader > li {
+  display: flex; flex-direction: column; align-items: stretch; gap: .36rem;
+  min-inline-size: 0; max-inline-size: 100%;
+}
+.gallery-page .chronology-reader > li > :is(a,p,details,span) {min-inline-size: 0; max-inline-size:100%; overflow-wrap: anywhere;}
+.gallery-page .chronology-reader > li > a:has(> img),
+.gallery-page .chronology-reader > li > a:has(> canvas) {
+  display: block; width:100%; min-width:0;
+}
+.gallery-page .chronology-reader > li :is(img,canvas,svg) {display:block; max-width:100%; height:auto;}
+.gallery-page .chronology-reader > li > a:not(:has(> img)):not(:has(> canvas)) {
+  display: inline-flex; min-height:44px; align-items:center; align-self:flex-start;
+  padding:0; white-space:normal; font-size:.85rem; line-height:1.45;
+  text-decoration:underline; text-underline-offset:.25em;
+}
+.gallery-page .chronology-reader > li > a h3 {font-size:1.04rem; line-height:1.35; margin-top:.6rem;}
+.gallery-page .chronology-reader > li > p {font-size:.88rem; line-height:1.55; color:var(--exhibit-muted);}
+.gallery-page .chronology-reader > li > .legacy-jump {height:0; margin:0; padding:0;}
+.gallery-page .chronology-reader .art-origin {width:100%; min-width:0;}
+.gallery-page .chronology-reader .art-origin a {display:block;max-width:100%;overflow-wrap:anywhere;}
+@media(max-width:48rem) {
+  .gallery-page .chronology-reader {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.65rem 1.1rem;
+    width:100%; min-width:0;
+  }
+  .gallery-page .chronology-reader > li {padding:0 0 1.25rem; border-bottom:1px solid var(--exhibit-edge);align-items:stretch;}
+  .gallery-page .chronology-reader > li > a:first-child {display:block;grid-template-columns:none;min-height:0;}
+  .gallery-page .chronology-reader .art-kind {margin:0;}
+}
+@media(max-width:32rem) {
+  .gallery-page .chronology-reader {grid-template-columns:minmax(0,1fr); gap:1.65rem;}
+  .gallery-page .chronology-reader > li > a h3 {font-size:1.18rem;}
+}
