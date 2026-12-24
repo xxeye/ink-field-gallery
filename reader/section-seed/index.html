@@ -11,7 +11,7 @@
   <header class="gallery-chrome">
     <a class="gallery-skip" href="#gallery-content">跳到作品</a>
     <nav class="gallery-nav" aria-label="展廳分區" data-i18n-aria="Gallery sections">
-      <span class="gallery-mark">造物無人</span>
+      <span class="gallery-mark" data-i18n-en="MAKERLESS">造物無人</span>
       <div class="gallery-tabs">
         <a href="/ink-field-gallery/">展廳</a>
         <a href="/ink-field-gallery/reader/" aria-current="location">電子書版</a>
@@ -34,6 +34,6 @@
       <section class="gallery-note"><h2>來源與紀錄</h2><div class="gallery-note-body"><ul class="gallery-sources"><li><a href="/ink-field-gallery/studies/section-seed/">21 稿與抽樣來源</a></li><li><a href="/ink-field-gallery/reader/type-02/">02 讓位的鉛字</a></li><li><a href="/ink-field-gallery/reader/seed-11/">11 種盤的白接縫</a></li><li><a href="/ink-field-gallery/reader/run/?round=22">22 數字標本切片</a></li><li><span class="private-archive-reference" aria-label="重建與驗證 — 完整檔案未公開 / private archive" title="完整檔案未公開 / Private archive" data-private-archive="1">重建與驗證</span></li></ul></div></section>
     <p lang="en" class="gallery-english-only gallery-i18n-summary">Original Chinese notes and artwork labels are preserved; an English summary is not yet available for this historical page.</p></section>
   <p class="public-archive-note" data-i18n-en="The public edition displays exhibition works and study previews. Full-resolution originals and private research files are not included; available draft previews are linked.">公開版提供展品與研究預覽；完整原圖與私人研究不在此版；已提供可公開的歷史圖稿預覽。</p></main>
-  <footer class="gallery-foot"><span>INK / FIELD · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
+  <footer class="gallery-foot"><span data-i18n-en="MAKERLESS · Algorithmic art research">MAKERLESS · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
 <script>const notes={"base": "3,840 步、待辦 26、62°、52%。鉛格在兩岸推開一段白地。", "more": "5,740 步，待辦仍是 26。增加的種痕落入同一組厚薄截面。", "type": "待辦 49，步數不改。鉛格多，白槽變寬。", "hot": "溫度 72°。切層變多，現有種重新落位。", "wide": "用量 77%。斜剖的展幅增加。", "zero": "待辦 0，沒有佔位，不加槽壓。", "missing": "待辦未記錄，不替資料補鉛格。", "stress": "步數 8,400，待辦 63，77°，87%。仍保留真白地。"};const p=document.querySelector("#plate"),cap=document.querySelector("#caption"),small=document.querySelector("#small");const bs=document.querySelectorAll("button[data-case]");for(const b of bs)b.addEventListener("click",()=>{const k=b.dataset.case;if(!Object.hasOwn(notes,k))return;p.src=k+".jpg";small.srcset=(k==="base"?"half":k)+".jpg";cap.textContent=notes[k];cap.dataset.case=k;for(const t of bs)t.setAttribute("aria-pressed",String(t===b));});</script></body>
 </html>

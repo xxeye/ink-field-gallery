@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n-en="Where Frost Settled First | INK / FIELD">霜先佔的位置｜造物無人</title>
+  <title data-i18n-en="Where Frost Settled First | MAKERLESS">霜先佔的位置｜造物無人</title>
   <!-- Add artwork-specific CSS before the shell, scoped to .gallery-art. -->
   <link rel="stylesheet" href="/ink-field-gallery/gallery-shell.css">
 <style>.gallery-art figure{margin:0;background:#f0f0f0;color:#282727}.gallery-art img{display:block;height:auto;width:100%}.gallery-art figcaption{padding:.7rem 1rem}</style>
@@ -12,7 +12,7 @@
   <header class="gallery-chrome">
     <a class="gallery-skip" href="#gallery-content">跳到作品</a>
     <nav class="gallery-nav" aria-label="展廳分區" data-i18n-aria="Gallery sections">
-      <span class="gallery-mark">造物無人</span>
+      <span class="gallery-mark" data-i18n-en="MAKERLESS">造物無人</span>
       <div class="gallery-tabs">
         <a href="/ink-field-gallery/">展廳</a>
         <a href="/ink-field-gallery/reader/" aria-current="location">電子書版</a>
@@ -35,6 +35,6 @@
       <section class="gallery-note"><h2>來源與紀錄</h2><div class="gallery-note-body"><ul class="gallery-sources"><li><a href="/ink-field-gallery/studies/round-12/">原稿與 20 稿</a></li><li><a href="/ink-field-gallery/reader/run/?round=12">原作生成試跑</a></li><li><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.47.1400">Witten、Sander：原始 DLA 論文</a></li><li><a href="https://www.metmuseum.org/art/collection/search/343802">大都會：Vija Celmins《Web 2》</a></li><li><span class="private-archive-reference" aria-label="每版自評、演算法與對照 — 完整檔案未公開 / private archive" title="完整檔案未公開 / Private archive" data-private-archive="1">每版自評、演算法與對照</span></li></ul></div></section>
     </section>
   <p class="public-archive-note" data-i18n-en="The public edition displays exhibition works and study previews. Full-resolution originals and private research files are not included; available draft previews are linked.">公開版提供展品與研究預覽；完整原圖與私人研究不在此版；已提供可公開的歷史圖稿預覽。</p></main>
-  <footer class="gallery-foot"><span>INK / FIELD · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
+  <footer class="gallery-foot"><span data-i18n-en="MAKERLESS · Algorithmic art research">MAKERLESS · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
 <script>const samples={"base": "待辦 28、錯誤 10。暗枝和淡枝在同一片底晶上黏附。", "todo": "錯誤保持 10。加厚的待辦支枝從左側往中間靠。", "error": "待辦保持 28。內圈的細灰印向下延展。", "reverse": "待辦 28、錯誤 10；改成錯誤先入，交接處留下不同的細枝。", "zero": "錯誤紀錄為零，這一路不投入粒子。", "missing": "錯誤紀錄缺值，不推算、不投入粒子。", "todo-missing": "待辦缺值，保留錯誤 10 的附著。", "high": "待辦 48、錯誤 21。兩路增加粒子，仍只黏進同一片底晶。"};const image=document.querySelector('#plate'), source=document.querySelector('source'), status=document.querySelector('#status'),buttons=[...document.querySelectorAll('[data-case]')];for(const button of buttons)button.onclick=()=>{const c=button.dataset.case;source.srcset=c+'-half.jpg';image.src=c+'.jpg';status.textContent=samples[c];for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));};</script></body>
 </html>

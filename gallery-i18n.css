@@ -14,3 +14,15 @@ html[lang=en] .gallery-kicker {overflow-wrap:anywhere}
  .gallery-page .gallery-language {min-height:44px;margin-left:0}
  .gallery-page .gallery-language button {min-height:44px;padding-inline:.65rem}
 }
+
+/* English title is the same restrained serif wordmark, not a new gallery layout. */
+.gallery-page .gallery-home-title {min-width:0;max-width:100%}
+html[lang=en] .gallery-page .gallery-home-title h1 {
+  font-family:Georgia,"Noto Serif TC",serif; font-size:clamp(2.05rem,4.2vw,2.9rem);
+  letter-spacing:.025em; line-height:1.02; white-space:nowrap; max-width:100%;
+}
+.gallery-page .gallery-home-title .gallery-brand-motto {
+  font:italic 0.76rem/1.4 Georgia,serif; letter-spacing:.025em;
+  color:var(--exhibit-muted); margin:.25rem 0 .2rem;
+}
+@media(max-width:520px){html[lang=en] .gallery-page .gallery-home-title h1{font-size:clamp(1.95rem,8vw,2.35rem)}}

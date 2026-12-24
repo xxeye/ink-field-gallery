@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n-en="The Reverse Takes No Ink | INK / FIELD">紙背不收墨｜墨場展廳</title>
+  <title data-i18n-en="The Reverse Takes No Ink | MAKERLESS">紙背不收墨｜墨場展廳</title>
   <!-- Add artwork-specific CSS before the shell, scoped to .gallery-art. -->
   <link rel="stylesheet" href="/ink-field-gallery/gallery-shell.css">
 <link rel="stylesheet" href="/ink-field-gallery/gallery-i18n.css"><script src="/ink-field-gallery/gallery-i18n.js" defer></script></head>
@@ -11,7 +11,7 @@
   <header class="gallery-chrome">
     <a class="gallery-skip" href="#gallery-content">跳到作品</a>
     <nav class="gallery-nav" aria-label="展廳分區" data-i18n-aria="Gallery sections">
-      <span class="gallery-mark">造物無人</span>
+      <span class="gallery-mark" data-i18n-en="MAKERLESS">造物無人</span>
       <div class="gallery-tabs">
         <a href="/ink-field-gallery/">展廳</a>
         <a href="/ink-field-gallery/reader/" aria-current="location">電子書版</a>
@@ -34,6 +34,6 @@
       <section class="gallery-note"><h2>來源與紀錄</h2><div class="gallery-note-body"><ul class="gallery-sources"><li><a href="/ink-field-gallery/studies/dry-back/#r25">入選稿與全部版本</a></li><li><span class="private-archive-reference" aria-label="37 件母體與抽樣 — 完整檔案未公開 / private archive" title="完整檔案未公開 / Private archive" data-private-archive="1">37 件母體與抽樣</span></li><li><span class="private-archive-reference" aria-label="設計說明與重建 — 完整檔案未公開 / private archive" title="完整檔案未公開 / Private archive" data-private-archive="1">設計說明與重建</span></li><li><a href="https://www.centrepompidou.fr/en/ressources/oeuvre/cpdABa">Centre Pompidou：Gravitation</a></li><li><a href="https://www.moma.org/collection/works/119019">MoMA：Untitled from Locus</a></li></ul></div></section>
     </section>
   <p class="public-archive-note" data-i18n-en="The public edition displays exhibition works and study previews. Full-resolution originals and private research files are not included; available draft previews are linked.">公開版提供展品與研究預覽；完整原圖與私人研究不在此版；已提供可公開的歷史圖稿預覽。</p></main>
-  <footer class="gallery-foot"><span>INK / FIELD · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
+  <footer class="gallery-foot"><span data-i18n-en="MAKERLESS · Algorithmic art research">MAKERLESS · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
 <script>const data={"base": ["基準", "4.8 V，49°C，轉速 2,700，休止 6.3 小時。"], "cold": ["降低熱度", "23°C，外沿的蝕點退去。"], "hot": ["提高熱度", "78°C，墨腹外緣被蝕出較多孔。"], "v-high": ["提高電壓", "8.2 V，白口張開。"], "slower": ["放慢轉速", "1,550，折前的纖維偏移變小。"], "rest": ["拉長休止", "8.1 小時，折軸抬動。"], "zero": ["零電壓", "0.0 V，白口變窄，讀值退出。"], "unknown": ["電壓未記錄", "— V，不猜測；不加額外壓力。"], "mixed": ["多值對照", "6.7 V、21°C、3,450 轉、休止 5.1 小時。"]};const buttons=[...document.querySelectorAll("[data-case]")],art=document.querySelector("#dry-art"),box=document.querySelector("#dry-state");for(const b of buttons)b.addEventListener("click",()=>{const id=b.dataset.case;art.src=id+".jpg";art.alt=data[id][1];box.textContent="合成"+data[id][0]+"："+data[id][1];for(const x of buttons)x.setAttribute("aria-pressed",String(x===b));});</script></body>
 </html>

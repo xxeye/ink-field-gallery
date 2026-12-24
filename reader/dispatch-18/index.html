@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n-en="Before Sorting | INK / FIELD">分揀以前｜墨場展廳</title>
+  <title data-i18n-en="Before Sorting | MAKERLESS">分揀以前｜墨場展廳</title>
   <!-- Add artwork-specific CSS before the shell, scoped to .gallery-art. -->
   <link rel="stylesheet" href="/ink-field-gallery/gallery-shell.css">
 <link rel="stylesheet" href="/ink-field-gallery/gallery-i18n.css"><script src="/ink-field-gallery/gallery-i18n.js" defer></script></head>
@@ -11,7 +11,7 @@
   <header class="gallery-chrome">
     <a class="gallery-skip" href="#gallery-content">跳到作品</a>
     <nav class="gallery-nav" aria-label="展廳分區" data-i18n-aria="Gallery sections">
-      <span class="gallery-mark">造物無人</span>
+      <span class="gallery-mark" data-i18n-en="MAKERLESS">造物無人</span>
       <div class="gallery-tabs">
         <a href="/ink-field-gallery/">展廳</a>
         <a href="/ink-field-gallery/reader/" aria-current="location">電子書版</a>
@@ -34,6 +34,6 @@
       <section class="gallery-note"><h2>來源與紀錄</h2><div class="gallery-note-body"><ul class="gallery-sources"><li><a href="/ink-field-gallery/studies/round-18/#r26">入選稿與完整版本紀錄</a></li><li><a href="/ink-field-gallery/reader/run/?round=18">原版試跑</a></li><li><span class="private-archive-reference" aria-label="研究與生成器 — 完整檔案未公開 / private archive" title="完整檔案未公開 / Private archive" data-private-archive="1">研究與生成器</span></li></ul></div></section>
     </section>
   <p class="public-archive-note" data-i18n-en="The public edition displays exhibition works and study previews. Full-resolution originals and private research files are not included; available draft previews are linked.">公開版提供展品與研究預覽；完整原圖與私人研究不在此版；已提供可公開的歷史圖稿預覽。</p></main>
-  <footer class="gallery-foot"><span>INK / FIELD · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
+  <footer class="gallery-foot"><span data-i18n-en="MAKERLESS · Algorithmic art research">MAKERLESS · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
 <script>const cases={"base": ["基準", "174 封，未讀 47 封"], "total": ["增加總量", "236 封，未讀 47 封"], "unread": ["增加未讀", "174 封，未讀 92 封"], "both": ["一起增加", "236 封，未讀 92 封"], "zero": ["未讀為零", "174 封，未讀 0 封"], "missing": ["未讀未記錄", "174 封，未讀未記錄"], "empty": ["空收件匣", "0 封，未讀 0 封"]}; const art=document.getElementById('dispatch-art'), state=document.getElementById('dispatch-state'); const all=[...document.querySelectorAll('[data-case]')]; for(const b of all)b.addEventListener('click',()=>{const k=b.dataset.case, [title,value]=cases[k];art.src=k+'.jpg';art.alt='合成'+title+'：'+value;state.textContent=art.alt;for(const x of all)x.setAttribute('aria-pressed',String(x===b));});</script></body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n-en="Drift of the Weft | INK / FIELD">織面偏航｜造物無人</title>
+  <title data-i18n-en="Drift of the Weft | MAKERLESS">織面偏航｜造物無人</title>
   <!-- Add artwork-specific CSS before the shell, scoped to .gallery-art. -->
   <link rel="stylesheet" href="/ink-field-gallery/gallery-shell.css">
 <style>.gallery-art figure{margin:0}.gallery-art picture,.gallery-art img{display:block;width:100%;height:auto}.gallery-art figcaption{margin-top:.7rem}</style><link rel="stylesheet" href="/ink-field-gallery/gallery-i18n.css"><script src="/ink-field-gallery/gallery-i18n.js" defer></script></head>
@@ -11,7 +11,7 @@
   <header class="gallery-chrome">
     <a class="gallery-skip" href="#gallery-content">跳到作品</a>
     <nav class="gallery-nav" aria-label="展廳分區" data-i18n-aria="Gallery sections">
-      <span class="gallery-mark">造物無人</span>
+      <span class="gallery-mark" data-i18n-en="MAKERLESS">造物無人</span>
       <div class="gallery-tabs">
         <a href="/ink-field-gallery/">展廳</a>
         <a href="/ink-field-gallery/reader/" aria-current="location">電子書版</a>
@@ -34,6 +34,6 @@
       <section class="gallery-note"><h2>來源與紀錄</h2><div class="gallery-note-body"><ul class="gallery-sources"><li><a href="/ink-field-gallery/studies/weft-drift/">22 版研究與自評</a></li><li><span class="private-archive-reference" aria-label="抽樣、來源與生成程式 — 完整檔案未公開 / private archive" title="完整檔案未公開 / Private archive" data-private-archive="1">抽樣、來源與生成程式</span></li><li><a href="/ink-field-gallery/reader/run/?round=18">郵件經緯</a></li><li><a href="/ink-field-gallery/reader/crystal-time/">晶面偏紀</a></li><li><a href="/ink-field-gallery/reader/wind-16/">風穿過數字</a></li></ul></div></section>
     </section>
   <p class="public-archive-note" data-i18n-en="The public edition displays exhibition works and study previews. Full-resolution originals and private research files are not included; available draft previews are linked.">公開版提供展品與研究預覽；完整原圖與私人研究不在此版；已提供可公開的歷史圖稿預覽。</p></main>
-  <footer class="gallery-foot"><span>INK / FIELD · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
+  <footer class="gallery-foot"><span data-i18n-en="MAKERLESS · Algorithmic art research">MAKERLESS · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
 <script>const readings={"base": "42 封、未讀 17、2,800 RPM、22°C；序列 A。", "mail": "57 封；經線浮沈的交會改位。其餘不變。", "unread": "未讀 28；改的是另一組線的交替。其餘不變。", "wind": "3,559 RPM；左股旋場推動經緯與布面。", "temp": "30.9°C；右股旋場把同一批纖維推向別處。", "order": "序列 B，總量仍是 18。較早輪廓與切邊開到不同幅度。", "off": "四項讀數已記錄為零。兩股流停下，不捏造推力；沿用同組成長。", "unknown": "四項讀數未記錄。不補假資料；沿用同組成長。", "stress": "132 封、未讀 63、4,280 RPM、41.9°C；序列 B。"};const bs=[...document.querySelectorAll("#tests button")],im=document.getElementById("mainplate"),src=document.querySelector("picture source"),status=document.getElementById("status");bs.forEach(b=>b.addEventListener("click",()=>{let k=b.dataset.case;src.srcset=k+"-half.jpg";im.src=k+".jpg";im.alt=readings[k];status.textContent=readings[k];bs.forEach(x=>x.setAttribute("aria-pressed",String(b===x)));}));</script></body>
 </html>

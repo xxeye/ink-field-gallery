@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n-en="The Off-Center Lead Clock | INK / FIELD">時鉛偏心｜墨場展廳</title>
+  <title data-i18n-en="The Off-Center Lead Clock | MAKERLESS">時鉛偏心｜墨場展廳</title>
   <!-- Add artwork-specific CSS before the shell, scoped to .gallery-art. -->
   <link rel="stylesheet" href="/ink-field-gallery/gallery-shell.css">
 <link rel="stylesheet" href="/ink-field-gallery/gallery-i18n.css"><script src="/ink-field-gallery/gallery-i18n.js" defer></script></head>
@@ -11,7 +11,7 @@
   <header class="gallery-chrome">
     <a class="gallery-skip" href="#gallery-content">跳到作品</a>
     <nav class="gallery-nav" aria-label="展廳分區" data-i18n-aria="Gallery sections">
-      <span class="gallery-mark">造物無人</span>
+      <span class="gallery-mark" data-i18n-en="MAKERLESS">造物無人</span>
       <div class="gallery-tabs">
         <a href="/ink-field-gallery/">展廳</a>
         <a href="/ink-field-gallery/reader/" aria-current="location">電子書版</a>
@@ -34,6 +34,6 @@
       <section class="gallery-note"><h2>來源與紀錄</h2><div class="gallery-note-body"><ul class="gallery-sources"><li><a href="/ink-field-gallery/studies/eccentric-lead/#r24">入選版與全稿</a></li><li><span class="private-archive-reference" aria-label="母體與抽樣紀錄 — 完整檔案未公開 / private archive" title="完整檔案未公開 / Private archive" data-private-archive="1">母體與抽樣紀錄</span></li><li><span class="private-archive-reference" aria-label="設計與重建 — 完整檔案未公開 / private archive" title="完整檔案未公開 / Private archive" data-private-archive="1">設計與重建</span></li></ul></div></section>
     </section>
   <p class="public-archive-note" data-i18n-en="The public edition displays exhibition works and study previews. Full-resolution originals and private research files are not included; available draft previews are linked.">公開版提供展品與研究預覽；完整原圖與私人研究不在此版；已提供可公開的歷史圖稿預覽。</p></main>
-  <footer class="gallery-foot"><span>INK / FIELD · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
+  <footer class="gallery-foot"><span data-i18n-en="MAKERLESS · Algorithmic art research">MAKERLESS · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
 <script>const sample={"base": ["基準", "56°C／室溫22°C／19:18／待辦31"], "steps": ["增加步數", "步數 6,280，種痕增加"], "heat": ["升高主溫度", "71°C，換成另一副鉛字"], "room": ["升高室溫", "室溫29°C，字邊壓力伸得更遠"], "tasks": ["增加待辦", "待辦52，模具筆劃變厚"], "sleep": ["拉長睡眠", "睡眠10.7小時，內軌移位"], "agenda": ["拉長行程", "行程9.1小時，外弧加長"], "time": ["改快照時間", "05:12，目前厚印改到另一側"], "zero": ["待辦為零", "待辦0，不加待辦壓力"], "missing": ["待辦未記錄", "待辦未記錄，不猜測壓力"]};const buttons=[...document.querySelectorAll('[data-case]')], art=document.querySelector('#leadimg'), state=document.querySelector('#leadstate');for(const b of buttons)b.addEventListener('click',()=>{const k=b.dataset.case;art.src=k+'.jpg';art.alt=sample[k][1];state.textContent='合成'+sample[k][0]+'：'+sample[k][1];for(const a of buttons)a.setAttribute('aria-pressed',String(a===b));});</script></body>
 </html>

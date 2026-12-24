@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n-en="Heat Once Rested on Paper | INK / FIELD">熱在紙上停過｜造物無人</title>
+  <title data-i18n-en="Heat Once Rested on Paper | MAKERLESS">熱在紙上停過｜造物無人</title>
   <style>.gallery-art figure{margin:0;background:#f6f6f6;color:#222}.gallery-art picture,.gallery-art img{display:block;height:auto;width:100%}.gallery-art figcaption{padding:.55rem 1rem}</style>
   <link rel="stylesheet" href="/ink-field-gallery/gallery-shell.css">
 <link rel="stylesheet" href="/ink-field-gallery/gallery-i18n.css"><script src="/ink-field-gallery/gallery-i18n.js" defer></script></head>
@@ -11,7 +11,7 @@
   <header class="gallery-chrome">
     <a class="gallery-skip" href="#gallery-content">跳到作品</a>
     <nav class="gallery-nav" aria-label="展廳分區" data-i18n-aria="Gallery sections">
-      <span class="gallery-mark">造物無人</span>
+      <span class="gallery-mark" data-i18n-en="MAKERLESS">造物無人</span>
       <div class="gallery-tabs">
         <a href="/ink-field-gallery/">展廳</a>
         <a href="/ink-field-gallery/reader/" aria-current="location">電子書版</a>
@@ -34,6 +34,6 @@
       <section class="gallery-note"><h2>來源與紀錄</h2><div class="gallery-note-body"><ul class="gallery-sources"><li><a href="/ink-field-gallery/studies/round-13/">原稿與 20 稿</a></li><li><a href="/ink-field-gallery/reader/run/?round=13">原版試跑</a></li><li><a href="https://paulbourke.org/fractals/clifford/">Bourke：Clifford attractors</a></li><li><a href="https://whitney.org/collection/works/44479">Whitney：Julie Mehretu 的蝕刻</a></li><li><span class="private-archive-reference" aria-label="生成碼和改值檢查 — 完整檔案未公開 / private archive" title="完整檔案未公開 / Private archive" data-private-archive="1">生成碼和改值檢查</span></li></ul></div></section>
     </section>
   <p class="public-archive-note" data-i18n-en="The public edition displays exhibition works and study previews. Full-resolution originals and private research files are not included; available draft previews are linked.">公開版提供展品與研究預覽；完整原圖與私人研究不在此版；已提供可公開的歷史圖稿預覽。</p></main>
-  <footer class="gallery-foot"><span>INK / FIELD · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
+  <footer class="gallery-foot"><span data-i18n-en="MAKERLESS · Algorithmic art research">MAKERLESS · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
 <script>const notes={"base": "53°C／5.14 V。停留越多的折返越深，上行退成灰痕。", "warm": "66°C／5.14 V。只改熱，右面折回位置重整。", "volt": "53°C／5.94 V。只改電壓，疏開灰腹且左側銳線偏移。", "reorder": "53°C／5.14 V。值不變，六批順序改變，留下不同結墨。", "zero": "53°C／0.00 V。不施加電壓回授。", "unknown": "53°C／電壓未記錄。不替資料補電壓回授。", "stress": "77°C／6.10 V。兩軸皆較高，留白重新生成。"};const p=document.querySelector("#plate"),cap=document.querySelector("#caption"),small=document.querySelector("#small");const bs=document.querySelectorAll("button[data-case]");for(const b of bs)b.addEventListener("click",()=>{const k=b.dataset.case;if(!Object.hasOwn(notes,k))return;p.src=k+".jpg";small.srcset=(k==="base"?"half":k)+".jpg";cap.textContent=notes[k];cap.dataset.case=k;for(const t of bs)t.setAttribute("aria-pressed",String(t===b));});</script></body>
 </html>
