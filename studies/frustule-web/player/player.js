@@ -1,5 +1,45 @@
 (function(){
 'use strict';
+// BEGIN xxeye rights metadata - applied only to downloads, not rendered artwork.
+function rightsPNG(dataURL){
+ const prefix='data:image/png;base64,';
+ if(!dataURL.startsWith(prefix))throw new Error('Expected PNG data URL');
+ const src=Uint8Array.from(atob(dataURL.slice(prefix.length)),c=>c.charCodeAt(0));
+ if(src.length<8||[137,80,78,71,13,10,26,10].some((v,i)=>src[i]!==v))throw new Error('Invalid PNG');
+ const encoder=new TextEncoder(), decoder=new TextDecoder();
+ const fields={Author:'xxeye',Copyright:'All rights reserved',URL:'https://xxeye.github.io/rights/'};
+ function chunk(key,value){
+  const payload=encoder.encode(key+'\0'+value),type=encoder.encode('tEXt');
+  const out=new Uint8Array(payload.length+12),view=new DataView(out.buffer);
+  view.setUint32(0,payload.length);out.set(type,4);out.set(payload,8);
+  let crc=0xffffffff;
+  for(let i=4;i<out.length-4;i++){crc^=out[i];for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}
+  view.setUint32(out.length-4,(crc^0xffffffff)>>>0);return out;
+ }
+ const pieces=[src.subarray(0,8)],view=new DataView(src.buffer,src.byteOffset,src.byteLength);
+ let pos=8,inserted=false;
+ while(pos<src.length){
+  if(pos+12>src.length)throw new Error('Truncated PNG');
+  const n=view.getUint32(pos),end=pos+n+12;if(end>src.length)throw new Error('Invalid PNG chunk');
+  const type=decoder.decode(src.subarray(pos+4,pos+8));
+  if(type==='IDAT'&&!inserted){for(const [k,v] of Object.entries(fields))pieces.push(chunk(k,v));inserted=true;}
+  let skip=false;
+  if(['tEXt','iTXt','zTXt'].includes(type)){const d=src.subarray(pos+8,pos+8+n),zero=d.indexOf(0);if(zero>=0)skip=Object.hasOwn(fields,decoder.decode(d.subarray(0,zero)));}
+  if(!skip)pieces.push(src.subarray(pos,end));
+  pos=end;
+ }
+ if(!inserted)throw new Error('Missing PNG image');
+ let binary='';for(const piece of pieces)for(let i=0;i<piece.length;i+=8192)binary+=String.fromCharCode(...piece.subarray(i,i+8192));
+ return prefix+btoa(binary);
+}
+function rightsSVG(svg){
+ const meta='<metadata id="xxeye-rights"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/"><rdf:Description rdf:about="" xmpRights:WebStatement="https://xxeye.github.io/rights/"><dc:creator><rdf:Seq><rdf:li>xxeye</rdf:li></rdf:Seq></dc:creator><dc:rights><rdf:Alt><rdf:li xml:lang="x-default">All rights reserved</rdf:li></rdf:Alt></dc:rights><dc:source>https://xxeye.github.io/rights/</dc:source></rdf:Description></rdf:RDF></metadata>';
+ if(svg.includes('id="xxeye-rights"'))return svg;
+ if(!/<svg\b[^>]*>/i.test(svg))throw new Error('Invalid SVG');
+ return svg.replace(/<svg\b[^>]*>/i,tag=>tag+meta);
+}
+// END xxeye rights metadata
+
 const $=id=>document.getElementById(id);
 const {A,B,state,stream,vector,motion,pace,streamFast,flow}=Fracture;
 const url=new URLSearchParams(location.search);
@@ -114,7 +154,7 @@ $('export').addEventListener('click',()=>{
  const a=document.createElement('a');
  if(photograph){a.href=still.src;a.download='frustule-'+String(r).padStart(2,'0')+'.png';a.click();return;}
  a.download='frustule-'+String(r).padStart(2,'0')+(render&&shaderOn?'.png':'.svg');
- a.href=render&&shaderOn?canvas.toDataURL('image/png'):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(staticSVG);
+ a.href=render&&shaderOn?rightsPNG(canvas.toDataURL('image/png')):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(rightsSVG(staticSVG));
  a.click();
 });
 document.addEventListener('visibilitychange',wake);
