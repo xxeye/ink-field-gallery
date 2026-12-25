@@ -7,7 +7,7 @@
   <!-- Add artwork-specific CSS before the shell, scoped to .gallery-art. -->
   <link rel="stylesheet" href="/ink-field-gallery/gallery-shell.css">
 <style>.gallery-art figure{margin:0;background:#f0f0f0;color:#282727}.gallery-art img{display:block;height:auto;width:100%}.gallery-art figcaption{padding:.7rem 1rem}</style>
-<link rel="stylesheet" href="/ink-field-gallery/gallery-i18n.css"><script src="/ink-field-gallery/gallery-i18n.js" defer></script></head>
+<link rel="stylesheet" href="/ink-field-gallery/gallery-i18n.css"><script src="/ink-field-gallery/gallery-i18n.js" defer></script><meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="https://xxeye.github.io/rights/"></head>
 <body class="gallery-page" data-gallery-shell="1">
   <header class="gallery-chrome">
     <a class="gallery-skip" href="#gallery-content">跳到作品</a>
@@ -35,6 +35,6 @@
       <section class="gallery-note"><h2>來源與紀錄</h2><div class="gallery-note-body"><ul class="gallery-sources"><li><a href="/ink-field-gallery/studies/round-11/">原稿與 22 版</a></li><li><a href="/ink-field-gallery/reader/run/?round=11">原作試跑</a></li><li><span class="private-archive-reference" aria-label="生成碼與改值對照 — 完整檔案未公開 / private archive" title="完整檔案未公開 / Private archive" data-private-archive="1">生成碼與改值對照</span></li><li><a href="https://doi.org/10.1016/0025-5564(79)90080-4">Vogel：種盤排列原論文</a></li></ul></div></section>
     </section>
   <p class="public-archive-note" data-i18n-en="The public edition displays exhibition works and study previews. Full-resolution originals and private research files are not included; available draft previews are linked.">公開版提供展品與研究預覽；完整原圖與私人研究不在此版；已提供可公開的歷史圖稿預覽。</p></main>
-  <footer class="gallery-foot"><span data-i18n-en="MAKERLESS · Algorithmic art research">MAKERLESS · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a></footer>
+  <footer class="gallery-foot"><span data-i18n-en="MAKERLESS · Algorithmic art research">MAKERLESS · 演算法藝術研究</span><a href="/ink-field-gallery/">回展廳</a><p class="gallery-rights" style="flex-basis:100%;margin:.35rem 0 0"><a href="https://xxeye.github.io/rights/">© xxeye · Rights / 授權</a> — <span data-i18n-en="Written permission is required to use these works to train or fine-tune AI models or build datasets; licensing for training, research and evaluation is available on request.">未經書面授權不得用於訓練、微調 AI 模型或建立資料集；訓練、研究、評測可洽詢授權。</span></p></footer>
 <script>const readings={"standard": "3,840 步、未讀 17。兩岸由同一盤種子分開；未讀貼在白縫。", "steps": "5,840 步、未讀 17。種子由 192 增至 292 粒，不改裂口壓力。", "unread": "3,840 步、未讀 34。仍是 192 粒；兩岸推開，白縫變寬。", "none": "3,840 步、未讀 0。種盤不受裂壓。", "unknown": "3,840 步；未讀未記錄。不捏造裂壓。", "stress": "12,000 步、未讀 48。上限 600 粒，增加密度，不讓字壓住外岸。", "no-steps": "步數未記錄；未讀 17。沒有步數就不補種子。"};const buttons=[...document.querySelectorAll("#tests button")],im=document.getElementById("plate"),src=document.querySelector("picture source");buttons.forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.case;src.srcset=k+"-half.jpg";im.src=k+".jpg";im.alt=readings[k];document.getElementById("status").textContent=readings[k];buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===b)))}));</script></body>
 </html>
